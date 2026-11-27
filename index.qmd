@@ -1,4 +1,10 @@
-# From protein measurements to a result you can defend {.unnumbered}
+---
+title: "AI-Assisted Proteomics Analysis with Python"
+toc: false
+format:
+  html:
+    body-classes: front-page
+---
 
 **AI-assisted analysis starts with a clear question and ends with a result you have checked.** This guide takes quantified protein abundance tables through quality checks, exploratory plots, a documented two-group comparison and a portable report.
 
