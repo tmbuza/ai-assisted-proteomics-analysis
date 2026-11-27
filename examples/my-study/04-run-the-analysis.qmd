@@ -1,0 +1,14 @@
+# Run the analysis
+
+
+```bash
+python scripts/python/run_workflow.py data/my-study results/my-study
+```
+
+Read `tables/analysis-summary.json` and `tables/differential-abundance.tsv` before interpreting a figure. The `status` column distinguishes valid tests from insufficient observations or invalid variance. Missing adjusted p-values are not evidence of no effect.
+
+The primary normalization comes from your study metadata. The workflow also repeats the analysis with the other supported normalization and saves the sensitivity comparison. Predeclare the primary method using the measurement process and design; do not choose it from the discovery count.
+
+This is a simple observed-value Welch workflow. It does not fit batch covariates, borrow variance information across proteins, model dropout, distinguish peptide-level errors or perform causal inference. With few replicates, a specialized proteomics method may be preferable; see the appendix.
+
+**Deliverable:** preserved input provenance, recorded parameters, saved tables and reviewed figures.

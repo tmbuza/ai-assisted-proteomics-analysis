@@ -1,0 +1,9 @@
+{
+  "description": "Reference settings only; executable workflow reads each data folder study-metadata.json",
+  "method": "Welch two-sided",
+  "correction": "fdr_bh",
+  "fdr": 0.05,
+  "effect_threshold": 1,
+  "figure_format": "png",
+  "pca": "complete variable proteins; centered, not scaled; no imputation"
+}

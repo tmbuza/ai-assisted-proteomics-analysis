@@ -1,0 +1,14 @@
+# Check the inputs
+
+
+```bash
+python scripts/python/check_inputs.py data/my-study results/my-study/checks
+```
+
+Inspect `input-checks.json` and the input tables. A successful check confirms the declared format and basic design constraints; it does not verify sample independence, diagnosis, treatment allocation or upstream identification accuracy.
+
+Check the smallest group size against `min_per_group`. The threshold applies separately to **each** group. Proteins with complete absence in one group are not tested by this method. Decide before seeing results whether a specialized dropout or detection model is required.
+
+If an error reports an unsupported design, choose a model that represents your actual experiment. Do not rename repeated subjects or delete batch information to make the check pass.
+
+**Deliverable:** a written proceed/stop decision and saved input checks.

@@ -1,0 +1,19 @@
+{
+  "title": "Ubiquitin affinity enrichment: Ubi4 versus Ctrl",
+  "input_scale": "linear",
+  "zero_is_missing": false,
+  "normalization": "none",
+  "numerator": "Ubi4",
+  "denominator": "Ctrl",
+  "design": "independent",
+  "replicate_type": "experimental replicates; biological independence not established by DEP design table",
+  "inference_scope": "Exploratory Welch analysis conditional on independent replicates; not confirmatory biological inference",
+  "min_per_group": 2,
+  "fdr": 0.05,
+  "effect_threshold": 1,
+  "source": "DEP UbiLength; Zhang et al. 2017; PXD004185",
+  "prior_normalization": "MaxQuant LFQ; no further centering in primary analysis",
+  "source_commit": "5e854380f98ce97dbc8cc7c860b44f2d9c2fa642",
+  "source_rows": 3006,
+  "excluded_flagged": 99
+}

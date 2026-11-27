@@ -1,0 +1,14 @@
+{
+  "title": "Synthetic LFQ-like proteomics",
+  "input_scale": "linear",
+  "zero_is_missing": false,
+  "normalization": "median",
+  "numerator": "Treatment",
+  "denominator": "Control",
+  "design": "independent",
+  "replicate_type": "biological (simulated)",
+  "min_per_group": 3,
+  "fdr": 0.05,
+  "effect_threshold": 1,
+  "source": "Fictional simulation; seed 2711"
+}

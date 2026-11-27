@@ -1,0 +1,44 @@
+---
+title: "Proteomics analysis report"
+format:
+  html:
+    embed-resources: true
+execute:
+  eval: false
+---
+
+# Question and study design
+
+State the contrast, experimental unit, biological replication and any unresolved dependence. Distinguish whole-cell abundance from affinity enrichment.
+
+# Data and provenance
+
+Identify the source, input checksums, upstream identification/quantification software, protein-group rules, scale and previous normalization.
+
+# Quality checks and preprocessing
+
+Describe missingness, exclusion flags, coverage thresholds, the zero policy and the normalization rationale. Link a quality figure from `../results/DATASET/figures/` after replacing DATASET.
+
+# Statistical model
+
+Describe the two-sided observed-value Welch test, contrast direction, BH testing family and nominal confidence intervals. State the conditions under which independence is credible. Do not claim batch adjustment or imputation.
+
+# Results
+
+Report tested and untested counts, effect estimates, uncertainty and adjusted p-values. State separately the estimated-effect cutoff used for highlighting.
+
+# Sensitivity
+
+Compare the primary and alternative normalization without selecting the method to maximize significance.
+
+# Independent verification
+
+Name the checked protein and insert its verifier output. Explain what numerical agreement establishes and what it cannot validate.
+
+# Interpretation and limitations
+
+Discuss measurement completeness, experimental replication and alternative explanations. Do not present an association as causation or a selected protein as a validated biomarker.
+
+# Reproducibility
+
+Record commands, software versions, settings, provenance and run records.

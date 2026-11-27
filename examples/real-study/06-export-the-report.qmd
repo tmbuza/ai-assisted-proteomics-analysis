@@ -1,0 +1,24 @@
+# Write the report
+
+```bash
+python scripts/python/create_report.py results/ubiquitin reports/ubiquitin-report.html
+```
+
+Open `reports/ubiquitin-report.html` in a browser. The file embeds its PNG figures, so it can be shared without a separate image folder. Learner reports remain ignored by Git. The script builds from saved results; rerun analysis and verification first if the inputs changed.
+
+## Complete the interpretation
+
+Use `templates/proteomics-report.qmd` for an editable narrative. Explain:
+
+- the question and the experimental unit;
+- the input source, protein-group identifiers and abundance scale;
+- the missingness and coverage exclusions;
+- the rationale for the primary normalization and the alternative result;
+- effect estimates, uncertainty, testing family and adjusted p-values;
+- the independent verification and the conclusions it cannot validate.
+
+Cite Zhang et al. and DEP. State prominently that the experiment measures affinity enrichment and that biological independence is not established by the supplied design. Keep results exploratory and do not present the flagged protein groups as validated interactors.
+
+## Final learner check
+
+Can another reader identify the input files, rerun your commands, reproduce a checked protein and understand why the conclusion is limited? If yes, you have an explainable analysis rather than a list of plots.

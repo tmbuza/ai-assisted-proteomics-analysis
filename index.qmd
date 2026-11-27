@@ -1,0 +1,33 @@
+# From protein measurements to a result you can defend {.unnumbered}
+
+**AI-assisted analysis starts with a clear question and ends with a result you have checked.** This guide takes quantified protein abundance tables through quality checks, exploratory plots, a documented two-group comparison and a portable report.
+
+::: {.callout-tip title="One workflow for every dataset"}
+1. **Define** the question and the biological unit.
+2. **Preview** the results you will produce.
+3. **Meet** the inputs and their measurement scale.
+4. **Check** identifiers, replication and missingness.
+5. **Run** a documented analysis.
+6. **Verify and explain** the calculations and their meaning.
+7. **Write the report** with numerical evidence and clear limitations.
+:::
+
+## Choose your starting point
+
+| Example | What you learn | Start |
+|---|---|---|
+| Synthetic practice | Known simulated changes, sample variability, missingness and a verifiable comparison | [Define](examples/synthetic/00-start-here.qmd) |
+| Ubiquitin enrichment | Real MaxQuant LFQ protein groups and an exploratory Ubi4–control comparison | [Define](examples/real-study/00-start-here.qmd) |
+| Your own study | Apply the input contract and decide whether this model fits your design | [Define](examples/my-study/00-start-here.qmd) |
+
+## What this workflow covers
+
+You will produce 14 PNG figure families per bundled dataset, saved analysis tables and an independent verification of one protein. The main method is a transparent **two-sided Welch t-test on observed log2 measurements**, with Benjamini–Hochberg correction across all valid tests. It supports an independent, unpaired two-group design.
+
+The published example uses a six-sample subset of the DEP `UbiLength` data from Zhang and colleagues [@Zhang2017; @DEP]. Its outcome is **affinity enrichment**, which is different from whole-cell differential abundance. The supplied design table labels experimental replicates but does not establish independent biological sampling; its statistical results are therefore exploratory and conditional on the independence assumption.
+
+## Where the workflow starts
+
+Peptide identification, target–decoy error control, protein inference and quantification have already happened upstream. This guide does not reprocess raw spectra or estimate identification FDR. It also does not provide a universal pipeline for TMT multiplexes, phosphoproteomics, paired samples or longitudinal studies. See the [appendix](99-appendix.qmd) before adapting it to those designs.
+
+Begin with [setup](00-setup.qmd), then work through synthetic practice before drawing biological conclusions from real data.

@@ -1,0 +1,13 @@
+PASS: independently reproduced normalization, observed counts, effect, Welch test, interval and BH correction.
+{
+  "log2_fold_change": 4.440114001883554,
+  "standard_error": 0.19856372631704378,
+  "degrees_freedom": 3.940545008487681,
+  "t_statistic": 22.361153692261443,
+  "p_value": 2.672782212998318e-05,
+  "ci_low": 3.885516700413255,
+  "ci_high": 4.994711303353853,
+  "n_numerator": 3,
+  "n_denominator": 3,
+  "q_value": 0.024357803235617606
+}

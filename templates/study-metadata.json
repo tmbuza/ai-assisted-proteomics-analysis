@@ -1,0 +1,15 @@
+{
+  "title": "REPLACE_ME",
+  "input_scale": "REPLACE_ME",
+  "zero_is_missing": false,
+  "normalization": "REPLACE_ME",
+  "numerator": "REPLACE_ME",
+  "denominator": "REPLACE_ME",
+  "design": "independent",
+  "replicate_type": "REPLACE_ME",
+  "inference_scope": "REPLACE_ME: state experimental unit and independence evidence",
+  "min_per_group": 3,
+  "fdr": 0.05,
+  "effect_threshold": 1,
+  "source": "REPLACE_ME: accession, citation, upstream processing and prior normalization"
+}

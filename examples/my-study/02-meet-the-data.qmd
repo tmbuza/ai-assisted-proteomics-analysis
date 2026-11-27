@@ -1,0 +1,27 @@
+# Meet the inputs
+
+
+Prepare these files in ignored `data/my-study/`:
+
+```text
+protein-abundance.tsv
+sample-metadata.tsv
+protein-annotation.tsv       (optional)
+study-metadata.json
+```
+
+The abundance table starts with `protein_id`; remaining columns are exact sample IDs. Identifiers must be unique. Use `NA` for absent measurements and numeric values for observed intensities.
+
+Metadata starts with `sample_id` and `group`. Add a unique `biological_replicate` identifier per independent sample. If subjects repeat or batch effects exist, preserve that information and seek an appropriate model rather than stripping it out.
+
+Optional annotation has one row per protein, matching all abundance IDs exactly, with `protein_id` and `gene_symbol`. Preserve full group accessions; do not collapse ambiguous groups to genes merely to simplify plotting.
+
+Copy the metadata template:
+
+```bash
+python -c "from shutil import copyfile; copyfile('templates/study-metadata.json','data/my-study/study-metadata.json')"
+```
+
+Edit every `REPLACE_ME` field, including the groups, scale, normalization, replicate type and source. Set `input_scale` to `linear` or `log2`. Set `normalization` to `none` or `median` with a study-specific rationale. Do not log an already logged table. Set `zero_is_missing` explicitly; this is a scientific input decision, not an automatic cleanup option.
+
+Check upstream contaminant, reverse/decoy and site-only flags before creating the input. The workflow cannot recover flags discarded during export.

@@ -1,0 +1,24 @@
+# Write the report
+
+```bash
+python scripts/python/create_report.py results/synthetic reports/synthetic-report.html
+```
+
+Open `reports/synthetic-report.html` in a browser. The file embeds its PNG figures, so it can be shared without a separate image folder. Learner reports remain ignored by Git. The script builds from saved results; rerun analysis and verification first if the inputs changed.
+
+## Complete the interpretation
+
+Use `templates/proteomics-report.qmd` for an editable narrative. Explain:
+
+- the question and the experimental unit;
+- the input source, protein-group identifiers and abundance scale;
+- the missingness and coverage exclusions;
+- the rationale for the primary normalization and the alternative result;
+- effect estimates, uncertainty, testing family and adjusted p-values;
+- the independent verification and the conclusions it cannot validate.
+
+Include the known simulation structure and keep fictional protein labels explicit. Compare discoveries with the separate truth table if you want to evaluate recovery; do not use truth to select the inferential model after seeing results.
+
+## Final learner check
+
+Can another reader identify the input files, rerun your commands, reproduce a checked protein and understand why the conclusion is limited? If yes, you have an explainable analysis rather than a list of plots.

@@ -1,0 +1,12 @@
+# Define the question
+
+
+Start only after completing synthetic practice and the published example. Write the biological question, two groups and intended outcome before preparing a spreadsheet.
+
+## Is this workflow suitable?
+
+Use it for a documented independent, unpaired two-group comparison of quantified protein abundance or enrichment. Biological replicates, rather than repeat injections, determine the sampling unit. Your input must already have undergone identification-quality and protein-inference review.
+
+Use a different reviewed model for paired samples, repeated subjects, multiple batches, additional covariates, TMT multiplexes or peptide-level hierarchical analysis. The supplied script deliberately refuses declared paired/repeated designs and multiple batches. Omitting those columns does not solve the scientific problem.
+
+**Deliverable:** a one-sentence question, contrast direction and a defensible definition of an independent sample.

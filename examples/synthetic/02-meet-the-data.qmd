@@ -1,0 +1,26 @@
+# Meet the inputs
+
+## Know where the measurements came from
+
+Recreate the deterministic inputs with `python scripts/python/prepare_synthetic.py`. The seed is 2711. The simulation includes sample shifts, protein-specific variability, abundance-related missingness and deliberately sparse proteins. The fixed verification protein has a nominal simulated effect of 1.55 log2 units before estimated normalization.
+
+## Open these files
+
+| File in `data/synthetic/` | What to inspect |
+|---|---|
+| `protein-abundance.tsv` | First column `protein_id`; sample columns are linear intensities; missing measurements are `NA` |
+| `sample-metadata.tsv` | Sample IDs, groups and replicate labels |
+| `protein-annotation.tsv` | Stable protein IDs and display labels |
+| `study-metadata.json` | Scale, zero policy, normalization, contrast and coverage threshold |
+
+Synthetic protein IDs are fictional and have no UniProt or pathway meaning.
+
+## Follow one measurement
+
+Find `SYN00001` in the abundance table. Match each column to its metadata row. Check the input is **linear**, so the workflow applies log2 once. A twofold ratio becomes a one-unit log2 difference. Do not compare absolute LFQ intensities between different proteins as if they were calibrated molecule counts.
+
+## Why missingness matters
+
+This table has **8.27% missing measurements**. The workflow uses observed values and requires enough observations in both groups. A protein absent from one entire group may be biologically interesting, but it does not receive an ordinary Welch test here. Missingness can bias observed means; avoiding imputation does not eliminate that bias.
+
+**Your task:** record the measurement scale, missing-value representation and meaning of the protein identifier before running any command.

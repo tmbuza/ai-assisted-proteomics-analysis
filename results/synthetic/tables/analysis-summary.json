@@ -1,0 +1,29 @@
+{
+  "title": "Synthetic LFQ-like proteomics",
+  "proteins": 1200,
+  "samples": 16,
+  "groups": {
+    "Control": 8,
+    "Treatment": 8
+  },
+  "missing_fraction": 0.08265625,
+  "coverage_eligible": 1169,
+  "tested": 1169,
+  "untested": 31,
+  "fdr_pass": 196,
+  "highlighted": 178,
+  "higher": 92,
+  "lower": 86,
+  "complete_variable_proteins": 597,
+  "pca_variance": [
+    0.4490524904664785,
+    0.05243663679802217
+  ],
+  "normalization": "median",
+  "alternative_normalization": "none",
+  "alternative_highlighted": 175,
+  "highlighted_overlap": 174,
+  "contrast": "Treatment minus Control",
+  "method": "Two-sided Welch t-test on observed log2 values; BH across all valid tests",
+  "inference_scope": "Independent simulated biological replicates"
+}

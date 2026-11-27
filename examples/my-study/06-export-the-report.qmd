@@ -1,0 +1,12 @@
+# Write the report
+
+
+```bash
+python scripts/python/create_report.py results/my-study reports/my-study-report.html
+```
+
+Review the generated draft and use `templates/proteomics-report.qmd` for an editable narrative. Confirm that no private sample identifiers or clinical details are exposed before sharing externally.
+
+Keep the experimental unit, contrast direction, upstream processing, missingness strategy, normalization, testing family and limitations explicit. Embed the independent verification output and report the sensitivity comparison even when it weakens the preferred conclusion.
+
+Learner reports and private study inputs are ignored by Git. Reusable templates and public examples belong in the guide repository.

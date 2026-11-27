@@ -1,0 +1,16 @@
+# Verify and explain
+
+
+Choose a stable protein ID with `status` equal to `tested`. Replace `YOUR_PROTEIN_ID` below:
+
+```bash
+python scripts/python/verify_protein.py data/my-study results/my-study YOUR_PROTEIN_ID
+```
+
+Record the output. Independently review its raw observed values, normalized values, group counts, log2 effect, standard error, interval, p-value and BH-adjusted p-value.
+
+Write a paragraph that answers the question while stating the observed effect and uncertainty. Explain what changed under the alternative normalization. Include an unresolved limitation that could affect the conclusion.
+
+> AI prompt: Check this explanation against the supplied tables and metadata. Point out unsupported mechanisms, confusion between enrichment and abundance, misuse of missing values, or omitted sample dependence. Do not add new findings.
+
+**Deliverable:** one checked protein and a defensible explanation rather than an unreviewed significance list.

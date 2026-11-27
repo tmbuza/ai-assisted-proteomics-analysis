@@ -1,0 +1,29 @@
+{
+  "title": "Ubiquitin affinity enrichment: Ubi4 versus Ctrl",
+  "proteins": 2907,
+  "samples": 6,
+  "groups": {
+    "Ctrl": 3,
+    "Ubi4": 3
+  },
+  "missing_fraction": 0.4282192409127394,
+  "coverage_eligible": 1356,
+  "tested": 1356,
+  "untested": 1551,
+  "fdr_pass": 8,
+  "highlighted": 4,
+  "higher": 4,
+  "lower": 0,
+  "complete_variable_proteins": 1197,
+  "pca_variance": [
+    0.6143391388469794,
+    0.14782497958889507
+  ],
+  "normalization": "none",
+  "alternative_normalization": "median",
+  "alternative_highlighted": 5,
+  "highlighted_overlap": 3,
+  "contrast": "Ubi4 minus Ctrl",
+  "method": "Two-sided Welch t-test on observed log2 values; BH across all valid tests",
+  "inference_scope": "Exploratory Welch analysis conditional on independent replicates; not confirmatory biological inference"
+}

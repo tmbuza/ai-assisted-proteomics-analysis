@@ -1,0 +1,32 @@
+{
+  "python": "3.12.14",
+  "packages": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "statsmodels": "0.15.0",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.10.8",
+    "seaborn": "0.13.2"
+  },
+  "input_sha256": {
+    "protein-annotation.tsv": "b92de3411d5a1fdab46b00fccc88c0accb4f36ece1f48f13ae146da9f8c5e673",
+    "protein-abundance.tsv": "b37e5858496ae80360de04123e968adbe98f05e2c5db62d1c9a72865e1850ae1",
+    "source-filter-audit.tsv": "e2f00a9f2609e0022b5cb2fb386df64a69d3605f9f9e7e676523749a41a0f48f",
+    "sample-metadata.tsv": "277cce9d516fce92e32407ffdf4c36a635effbf3121635344592a4e4c6879bfc",
+    "study-metadata.json": "b45bad72362a6795b5fd734a106b7566c3cb16a8f7423ae452e3acc2a1261b74"
+  },
+  "script_sha256": {
+    "validate_workflow.py": "70bb5c1e8492f29c487ec06af2216388ecb9116817fa17ff1dc2618850bdf12d",
+    "prepare_real_study.py": "920ab69c3df8857f98737c45fad1005497542ce8b974762e6f5131faa5245d14",
+    "plots.py": "31e55b0e5870cd61e53bfa83303e55607a69f46b59b765127e9d975e98624191",
+    "common.py": "1d33422f6ca8ceaa9770af497ef69bbb117e6d21999fe80ec90924c3f4bd7c59",
+    "create_report.py": "f27b6f26e9d1483f30c61aa7ea9031d2098a80e021008eba005b00f3ea3237cd",
+    "run_workflow.py": "330cb3c3e7e5471b536a8169aad4398543a6a8305290826c590c633a216b52e7",
+    "prepare_synthetic.py": "7ea2b3a4b51448f4ab0cf5602d77aedc411f7b72bbcbb206a221cdc0a8aae1b0",
+    "verify_protein.py": "fba2c3bbf8bb712d7df05dea37430bbc74781f66737730eff9e8c2c3607b602b",
+    "check_inputs.py": "244ac2bbd73bc48f920e057f16006ff5edcf3ad7434aeb337849b1a0ebc301a2"
+  },
+  "display": "PNG only; all tested proteins in effect plots; complete proteins only for PCA/correlation; no imputation",
+  "normalization_fit": "sample medians among coverage-eligible proteins; target is median of sample medians"
+}

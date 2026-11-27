@@ -1,0 +1,7 @@
+:root { --cdi-blue: #244a73; --cdi-teal: #008b87; }
+h1,h2,h3 { color: var(--cdi-blue); }
+.quarto-title-block { border-bottom: 3px solid var(--cdi-teal); padding-bottom: 1rem; }
+.quarto-figure { margin: 1.8rem 0 2.5rem; }
+figcaption { color: #526477; line-height: 1.6; }
+.callout { border-radius: .5rem; }
+.sidebar-title { font-weight: 700; }

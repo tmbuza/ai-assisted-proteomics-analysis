@@ -1,0 +1,29 @@
+{
+  "synthetic": {
+    "all_welch_tests_checked": 1169,
+    "BH_family_checked": true,
+    "nominal_intervals_checked": true,
+    "pca_variance_checked": true,
+    "missingness_preserved": true,
+    "input_hashes_checked": true,
+    "png_figures": 14
+  },
+  "ubiquitin": {
+    "all_welch_tests_checked": 1356,
+    "BH_family_checked": true,
+    "nominal_intervals_checked": true,
+    "pca_variance_checked": true,
+    "missingness_preserved": true,
+    "input_hashes_checked": true,
+    "png_figures": 14
+  },
+  "invalid_inputs_rejected": [
+    "unsupported paired design",
+    "undeclared input scale",
+    "duplicate sample",
+    "negative linear intensity",
+    "infinite intensity",
+    "multiple/confounded batches",
+    "repeated subjects"
+  ]
+}

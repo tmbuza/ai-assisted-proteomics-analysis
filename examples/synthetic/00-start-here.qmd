@@ -1,0 +1,30 @@
+# Define the question
+
+**Synthetic practice**
+
+## Start with the scientific comparison
+
+Which fictional proteins differ between Treatment and Control after accounting for sample-wide shifts?
+
+The measurements are fictional. Eight independent simulated biological replicates per group provide a controlled setting for practicing analysis and checking recovery of known changes.
+
+| Decision | This example |
+|---|---|
+| Input | 1,200 protein groups × 16 samples |
+| Comparison | Treatment minus Control on the log2 scale |
+| Primary normalization | median |
+| Test | Two-sided Welch test on observed log2 measurements |
+| Multiple testing | BH across 1,169 valid protein tests |
+| Highlight rule | Adjusted p ≤ 0.05 and absolute log2 fold change ≥ 1 |
+
+## Decide what the answer means
+
+A simulated change tests the workflow, not a biological mechanism. The separate `simulation-truth.tsv` describes 100 increased, 100 decreased and 1,000 null proteins. The inference code never reads that truth table.
+
+## Your task
+
+Write the question in one sentence and state what constitutes a replicate. Name one conclusion the design can support and one that would require additional experiments.
+
+> AI prompt: Review this comparison for ambiguities in the experimental unit and outcome. Do not invent sample provenance or infer biology from protein names.
+
+**Continue:** [Preview the results](01-see-the-result.qmd).

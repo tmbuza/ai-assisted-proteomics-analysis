@@ -1,0 +1,26 @@
+# Meet the inputs
+
+## Know where the measurements came from
+
+The original study is Zhang et al. (2017), DOI **10.1016/j.molcel.2017.01.004**, accession **PXD004185**. The guide reads the DEP `UbiLength` and `UbiLength_ExpDesign` objects from commit `5e854380f98ce97dbc8cc7c860b44f2d9c2fa642`. This snapshot contains 3,006 rows and 12 LFQ sample columns across Ctrl, Ubi1, Ubi4 and Ubi6. We select only Ctrl and Ubi4, remove 99 rows flagged as reverse, contaminant or site-only, and retain 2,907 groups. The source audit records all exclusions. Source LFQ zeros become explicit missing values; no zeros are used as measured abundance.
+
+## Open these files
+
+| File in `data/ubiquitin/` | What to inspect |
+|---|---|
+| `protein-abundance.tsv` | First column `protein_id`; sample columns are linear intensities; missing measurements are `NA` |
+| `sample-metadata.tsv` | Sample IDs, groups and replicate labels |
+| `protein-annotation.tsv` | Stable protein IDs and display labels |
+| `study-metadata.json` | Scale, zero policy, normalization, contrast and coverage threshold |
+
+The IDs UBI00001, UBI00002 and so on are stable source-row identifiers. They are not UniProt accessions. Annotation retains the complete source protein-group accession string, source row and gene label. Multiple accessions and gene names can belong to one group; no group is collapsed to a single gene.
+
+## Follow one measurement
+
+Find `UBI01843` in the abundance table. Match each column to its metadata row. Check the input is **linear**, so the workflow applies log2 once. A twofold ratio becomes a one-unit log2 difference. Do not compare absolute LFQ intensities between different proteins as if they were calibrated molecule counts.
+
+## Why missingness matters
+
+This table has **42.82% missing measurements**. The workflow uses observed values and requires enough observations in both groups. A protein absent from one entire group may be biologically interesting, but it does not receive an ordinary Welch test here. Missingness can bias observed means; avoiding imputation does not eliminate that bias.
+
+**Your task:** record the measurement scale, missing-value representation and meaning of the protein identifier before running any command.

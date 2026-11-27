@@ -1,0 +1,26 @@
+{
+  "retrieved": "2026-11-27",
+  "sources": [
+    {
+      "file": "UbiLength.rda",
+      "url": "https://raw.githubusercontent.com/bioc/DEP/5e854380f98ce97dbc8cc7c860b44f2d9c2fa642/data/UbiLength.rda",
+      "sha256": "8452e42419c79e3f299aad0dafccaacab8a60e5395e46f7dde7ef6f79b09605c"
+    },
+    {
+      "file": "UbiLength_ExpDesign.rda",
+      "url": "https://raw.githubusercontent.com/bioc/DEP/5e854380f98ce97dbc8cc7c860b44f2d9c2fa642/data/UbiLength_ExpDesign.rda",
+      "sha256": "0a9f9ac38949822454c31d5c101c1abf8ec4bf689387161f126ec44fcafdc3ee"
+    }
+  ],
+  "prepared_proteins": 2907,
+  "samples": [
+    "Ctrl_1",
+    "Ctrl_2",
+    "Ctrl_3",
+    "Ubi4_1",
+    "Ubi4_2",
+    "Ubi4_3"
+  ],
+  "selection": "All unflagged source protein groups; Ctrl and Ubi4 only; source zeros to missing; no intensity-based selection",
+  "terms": "DEP package Artistic-2.0; cite the original study and DEP; source provenance retained"
+}

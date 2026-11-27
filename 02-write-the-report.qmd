@@ -1,0 +1,32 @@
+# Write the report
+
+## Generate an evidence-based draft
+
+```bash
+python scripts/python/create_report.py results/synthetic reports/synthetic-report.html
+```
+
+The report includes recorded methods, summary counts, top protein results and embedded PNG figures. It reads saved outputs; it does not rerun statistical tests. Open the HTML file in your browser and edit your interpretation in the reusable `templates/proteomics-report.qmd` if you want a narrative Quarto report.
+
+## Add the scientific explanation
+
+Your report should answer these questions in connected prose:
+
+- What comparison was planned, and what is the experimental unit?
+- Where did the table come from, and how were proteins identified, grouped and quantified?
+- How much information was missing, and which measurements entered the tests?
+- Why was this normalization chosen? What changed under the alternative?
+- How large are the observed effects, and how uncertain are they?
+- What does independent verification establish, and what remains unresolved?
+
+Use figure captions to identify the input subset, transformation, normalization, selection rule and uncertainty display. State that nominal intervals for selected proteins are not corrected for selection or multiple comparisons.
+
+## Use AI as a writing assistant
+
+> Using only the attached summary and result tables, draft a results paragraph. State the comparison direction, tested protein count, effect sizes and adjusted p-values. Distinguish enrichment from whole-cell abundance. Mark missing study-design information explicitly and do not infer causation or direct binding.
+
+Before accepting the draft, check every number against the saved table and delete any unsupported mechanism, pathway or biomarker claim. A plot is evidence of the displayed measurements; it is not independent validation of the analysis.
+
+## Keep a reproducibility record
+
+Save input provenance, analysis settings, run records, the verification output and the report together. A source checksum confirms which bytes were analyzed; it does not establish that the samples or measurements are scientifically appropriate.

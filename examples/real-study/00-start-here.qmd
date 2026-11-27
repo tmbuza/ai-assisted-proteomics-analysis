@@ -1,0 +1,30 @@
+# Define the question
+
+**Ubiquitin enrichment**
+
+## Start with the scientific comparison
+
+Which protein groups have higher observed LFQ enrichment with the Ubi4 bait than with the control pull-down?
+
+This is a real affinity-enrichment experiment from the DEP UbiLength example [@Zhang2017; @DEP]. We select Ctrl and Ubi4, each with three experimental replicate labels. Their biological independence is not established by the supplied design table. Treat tests as exploratory, conditional on independent measurements, and do not generalize the precision to independent cell cultures or people.
+
+| Decision | This example |
+|---|---|
+| Input | 2,907 protein groups × 6 samples |
+| Comparison | Ubi4 minus Ctrl on the log2 scale |
+| Primary normalization | none |
+| Test | Two-sided Welch test on observed log2 measurements |
+| Multiple testing | BH across 1,356 valid protein tests |
+| Highlight rule | Adjusted p ≤ 0.05 and absolute log2 fold change ≥ 1 |
+
+## Decide what the answer means
+
+Affinity purification can enrich proteins through direct binding, complex membership or nonspecific association. These measurements do not establish a direct interaction, a whole-cell expression change or causation. This reanalysis uses a simpler observed-value method than the DEP vignette, so its counts are not expected to reproduce DEP/limma results.
+
+## Your task
+
+Write the question in one sentence and state what constitutes a replicate. Name one conclusion the design can support and one that would require additional experiments.
+
+> AI prompt: Review this comparison for ambiguities in the experimental unit and outcome. Do not invent sample provenance or infer biology from protein names.
+
+**Continue:** [Preview the results](01-see-the-result.qmd).

@@ -1,0 +1,28 @@
+{
+  "guide_pages": 26,
+  "render_tool": "Quarto 1.11.9",
+  "render_status": "passed",
+  "local_link_and_image_checks": "passed",
+  "published_png_checksums": "match current results",
+  "figure_families_per_dataset": 14,
+  "report_generation": "both public examples; seven embedded figures each",
+  "numerical_validation": "see workflow-validation.json",
+  "independent_verification": "see synthetic-verification.txt and ubiquitin-verification.txt",
+  "dependencies": "pip check passed; installed versions meet requirements.txt; exact versions recorded",
+  "limitations": [
+    "Linux Python 3.12 exercised; macOS not directly tested",
+    "Published replicate biological independence not established by supplied design; inference is exploratory",
+    "Observed-value Welch teaching model; no paired, batch, covariate, dropout or peptide-level model"
+  ],
+  "figure_refinement": {
+    "readability": "PCA/volcano labels repositioned; duplicate synthetic labels removed; heatmap group strips; explicit legends, cutoffs, normalization methods and counts; shortened subtitles",
+    "interpretation": "Published-study PC2 variation, intentional identical normalization panels and untested groups explained",
+    "numeric_regression": "34 numerical TSV/summary/parameter files match previous deliverable byte-for-byte",
+    "figure_families": 14,
+    "rendered_images": 28,
+    "rendered_pages": 26,
+    "local_links": "passed",
+    "PNG_copies": "match regenerated outputs",
+    "independent_verification": "both public-example proteins passed"
+  }
+}

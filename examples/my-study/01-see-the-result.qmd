@@ -1,0 +1,14 @@
+# Preview the results
+
+
+Use the [synthetic preview](../synthetic/01-see-the-result.qmd) to understand the output types. No results are precomputed for your study.
+
+Before running, plan three kinds of evidence:
+
+- **Quality:** sample coverage, missingness, distributions and sample structure.
+- **Comparison:** effect estimates, uncertainty, adjusted p-values and individual sample values.
+- **Robustness:** a predeclared normalization sensitivity analysis and independent calculation check.
+
+PCA and correlation require complete variable proteins in this implementation. If very few remain, those views may be uninformative even if some proteins support a two-group comparison. Do not fill absent measurements simply to obtain a cleaner picture.
+
+**Deliverable:** identify which plots answer your question and which experimental limitations they cannot resolve.

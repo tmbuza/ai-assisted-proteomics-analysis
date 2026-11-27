@@ -1,0 +1,77 @@
+# Preview the results
+
+**Ubiquitin enrichment**
+
+The bundled outputs use 1,356 tested protein groups out of 2,907 inputs. 8 meet adjusted p ≤ 0.05; 4 also meet the effect-size cutoff (4 higher, 0 lower). These are protein-group counts, not gene or pathway counts.
+
+::: {.callout-important}
+The published-study tests are exploratory and depend on an unverified independence assumption. Do not interpret the adjusted p-values as confirmatory biological discoveries.
+:::
+
+PC1 explains 61.4% of variance among the 1,197 complete variable protein groups used for PCA. That subset differs from the testing family.
+
+## Start with the samples
+
+![Start with the samples. Counts refer to observed, unflagged protein groups. Large differences deserve investigation before interpretation; no sample is removed automatically.](../../results/ubiquitin/figures/sample-completeness.png){width=100%}
+
+## Read the missingness pattern
+
+![Read the missingness pattern. Teal cells in the matrix are missing, and pale grey cells are observed. A separate colour strip identifies sample groups using the legend. Rows are ordered by missing fraction, not biological clustering; the overview may compress individual rows.](../../results/ubiquitin/figures/missingness.png){width=100%}
+
+## Check the normalization assumption
+
+![Check the normalization assumption. Both panels intentionally show the same observed log2 LFQ values: the primary analysis applies no additional normalization to the source LFQ table. This is a documented choice, not a failed normalization step. The separate sensitivity plot compares it with additional median alignment.](../../results/ubiquitin/figures/normalization.png){width=100%}
+
+## Connect missingness with abundance
+
+![Connect missingness with abundance. The horizontal axis averages observed values only. It cannot tell you what missing intensities would have been, or prove a single missingness mechanism.](../../results/ubiquitin/figures/abundance-missingness.png){width=100%}
+
+## Explore sample structure
+
+![Explore sample structure. PCA uses complete variable proteins, with protein-wise centering and no variance scaling. It omits proteins with any missing value and is not a significance test.](../../results/ubiquitin/figures/pca.png){width=100%}
+
+The Ubi4 replicates spread more along PC2 than the control replicates in this view. Review their coverage and experimental records before attributing that variation to biology or measurement quality. PCA alone does not justify removing a sample.
+
+## Check sample similarity
+
+![Check sample similarity. Pearson correlations use the same complete variable proteins. The colour strip marks sample groups. Broad abundance differences can produce high correlations even when biologically important effects remain; the colour scale spans 0–1 in these examples.](../../results/ubiquitin/figures/sample-correlation.png){width=100%}
+
+## Compare effect size and evidence
+
+![Compare effect size and evidence. The y-axis uses BH-adjusted p-values. Teal and coral points meet both adjusted p ≤ 0.05 and |log2 fold change| ≥ 1. Grey points include proteins failing either cutoff.](../../results/ubiquitin/figures/volcano.png){width=100%}
+
+## Inspect abundance-dependent change
+
+![Inspect abundance-dependent change. The mean is based on observed normalized values. The legend distinguishes higher and lower proteins meeting both cutoffs from other shown proteins. Dashed lines mark the estimated effect cutoff; low-intensity and incomplete proteins can have less stable effects.](../../results/ubiquitin/figures/ma.png){width=100%}
+
+## Inspect coordinated patterns
+
+![Inspect coordinated patterns. The 25 most variable complete proteins are selected without p-values. The top colour strip marks sample groups; rows remain ordered by variance, without clustering. Row z-scores show relative within-protein patterns, not cross-protein absolute abundance.](../../results/ubiquitin/figures/protein-heatmap.png){width=100%}
+
+## Show effect uncertainty
+
+![Show effect uncertainty. The ten smallest adjusted p-values determine display order. Intervals are nominal 95% Welch intervals; they are not corrected for selecting these proteins.](../../results/ubiquitin/figures/effect-intervals.png){width=100%}
+
+## Return to the observed replicates
+
+![Return to the observed replicates. The four leading proteins are shown with individual observed values and group means. Missing measurements have not been replaced.](../../results/ubiquitin/figures/individual-proteins.png){width=100%}
+
+## Inspect the mean–variance relationship
+
+![Inspect the mean–variance relationship. Across-sample standard deviation includes group effects as well as measurement noise. It is not an estimate of within-group technical error.](../../results/ubiquitin/figures/mean-variance.png){width=100%}
+
+## Keep untested proteins visible
+
+More than half the input groups are untested: 1,551 of 2,907, compared with 1,356 tested. This is a major limitation of the observed-value comparison. The coverage rule requires at least two observations in each group; a protein absent from one entire group cannot receive a Welch test here.
+
+![Keep untested proteins visible. The testing family contains all valid tests, not just the displayed top proteins. A nonuniform p-value histogram can reflect true effects, artifacts or violated assumptions.](../../results/ubiquitin/figures/testing-audit.png){width=100%}
+
+## Test sensitivity to preprocessing
+
+![Test sensitivity to preprocessing. The axes and bars name the two methods, and numbers above the bars give the highlighted protein-group counts. Only additional median normalization changes. This is a robustness check, not a way to choose whichever analysis produces more discoveries.](../../results/ubiquitin/figures/normalization-sensitivity.png){width=100%}
+
+## Explain the sensitivity result
+
+No additional normalization (the primary method) highlights 4 groups; additional median alignment highlights 5, with 3 in common. Do not hide this variation or select the method after seeing these counts.
+
+**Your task:** choose one quality plot, one result plot and one limitation to explain in your report.

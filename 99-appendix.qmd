@@ -1,0 +1,61 @@
+# Methods, limitations and next steps
+
+## Peptides, protein groups and identification FDR
+
+Mass spectrometry measures peptide evidence that is assembled into protein groups. Shared peptides can leave protein or isoform identity ambiguous. Identification FDR controls a different error family from downstream differential-abundance testing; a 1% identification threshold does not make every reported group correct. Preserve the upstream pipeline, database version, search parameters and filtering decisions.
+
+LFQ intensities are relative measurements. They are not calibrated molecule counts and should not be compared across different proteins as absolute abundance. MaxLFQ describes a relative quantification strategy [@Cox2014]. The published example starts with exported LFQ values rather than raw spectra.
+
+## Why use a transparent Welch workflow?
+
+The teaching model permits unequal group variances and exposes its calculations. For observed log2 values A and B:
+
+$$\widehat{\Delta}=\overline{A}-\overline{B},\qquad SE=\sqrt{s_A^2/n_A+s_B^2/n_B}.$$
+
+Welch–Satterthwaite degrees of freedom determine the two-sided p-value and nominal 95% t interval. Independent observations and a reasonable sampling distribution remain assumptions; small groups are sensitive to outliers and unstable variance estimates.
+
+Established alternatives include limma empirical-Bayes models, DEP workflows and specialized approaches to peptide-level quantification or missingness [@Ritchie2015; @DEP]. This guide does not reimplement those methods or claim the same discoveries. Use a model chosen for the measurement process and design, especially when there are few biological replicates, covariates or dependence.
+
+## Missingness and filtering
+
+The workflow never substitutes zero or a random low value for an absent measurement. Primary testing requires the configured minimum observed values in **both** groups. This excludes many strongly condition-specific or weak proteins and can miss genuine interactors. Saved statuses keep those exclusions visible.
+
+Missingness can depend on unobserved abundance and condition; available-case means may then be biased. Avoiding imputation alone does not fix nonrandom missingness. Consider a suitable missingness-aware model when the scientific question depends on dropout or complete absence.
+
+PCA, correlations and variable-protein heatmaps use complete variable proteins, a selected view favoring consistently detected groups. PCA centers each protein but does not scale it to unit variance. Its explained variance refers only to that subset.
+
+## Normalization and sensitivity
+
+For median alignment, sample medians are computed among coverage-eligible proteins. Subtract each median minus the median of medians. This preserves a shared reference level on the log2 scale and assumes a reasonably stable bulk distribution. Global biological shifts can violate that assumption.
+
+The synthetic primary analysis uses median alignment. The affinity-enrichment primary analysis uses source LFQ values without additional centering. The alternative swaps these choices while retaining the coverage rule. This is a limited sensitivity check; it does not exhaust choices in filtering, identification, missingness or modeling.
+
+## Multiple testing and effect sizes
+
+Benjamini–Hochberg adjustment uses all finite tested p-values in the declared comparison [@BH1995]. The column `q_value` stores **BH-adjusted p-values**, not a separate Storey q-value estimate. FDR control relies on valid p-values and appropriate dependence conditions; model violations can invalidate it.
+
+The additional |log2 difference| ≥ 1 highlight is a filter on estimated effect size. It is not a statistical test that the true effect exceeds that threshold, and the joint highlight set does not automatically inherit a 5% false-discovery guarantee. Nominal intervals on top-selected proteins are neither simultaneous nor selection-adjusted.
+
+## The published example's limits
+
+`UbiLength` contains experimental replicate labels but no donor/culture hierarchy, verified pairing or batch design in the exported table. We do not infer biological independence from matching replicate numbers. The displayed Welch results illustrate repeatability conditional on an independent-measurement assumption, not confirmed population-level biological precision.
+
+The experiment concerns affinity enrichment. An observed association may reflect direct or indirect complex membership, enrichment efficiency or nonspecific recovery. It cannot establish whole-cell differential expression, direct binding or causality [@Zhang2017].
+
+## When to extend the analysis
+
+| Question or design | Required extension |
+|---|---|
+| Paired subjects, time series or repeated measurements | A paired or repeated-measures model with the true experimental unit |
+| Batch, sex, age or other covariates | A reviewed design matrix; check estimability and confounding |
+| TMT multiplexes | Channel/plex structure, reference handling and ratio-compression considerations |
+| Phosphoproteomics | Site localization, site identity and adjustment for protein abundance where appropriate |
+| Pathway analysis | Versioned gene sets, defensible protein-to-gene mapping and a measured/tested eligible background |
+| Biomarker development | Separate training/validation, appropriate performance evaluation and external replication |
+
+Pathway analysis is not run automatically here. Synthetic proteins lack genuine gene mappings; ambiguous real protein groups and a small exploratory highlight set do not justify an automatic mechanism claim. Never use all genome genes as the background without considering what the assay could measure.
+
+## References
+
+::: {#refs}
+:::
