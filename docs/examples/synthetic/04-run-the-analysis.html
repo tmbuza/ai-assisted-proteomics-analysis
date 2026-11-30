@@ -330,7 +330,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
   <li><a href="#understand-the-primary-decisions" id="toc-understand-the-primary-decisions" class="nav-link active" data-scroll-target="#understand-the-primary-decisions">Understand the primary decisions</a></li>
   <li><a href="#expected-summary" id="toc-expected-summary" class="nav-link" data-scroll-target="#expected-summary">Expected summary</a></li>
-  <li><a href="#recreate-inputs-only-when-needed" id="toc-recreate-inputs-only-when-needed" class="nav-link" data-scroll-target="#recreate-inputs-only-when-needed">Recreate inputs only when needed</a></li>
+  <li><a href="#recreate-inputs-only-when-needed" id="toc-recreate-inputs-only-when-needed" class="nav-link" data-scroll-target="#recreate-inputs-only-when-needed">Recreate inputs only when needed</a>
+  <ul class="collapse">
+  <li><a href="#ai-assisted-method-check" id="toc-ai-assisted-method-check" class="nav-link" data-scroll-target="#ai-assisted-method-check">AI-assisted method check</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -403,8 +406,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="recreate-inputs-only-when-needed">Recreate inputs only when needed</h2>
 <div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/python/prepare_synthetic.py</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>After changing inputs, rerun input checks, analysis and verification. Re-render Quarto to refresh the published figures.</p>
+<section id="ai-assisted-method-check" class="level3">
+<h3 class="anchored" data-anchor-id="ai-assisted-method-check">AI-assisted method check</h3>
+<p>After the completed run, supply <code>results/synthetic/tables/parameters.json</code>, <code>analysis-summary.json</code>, <code>run-record.json</code>, coverage counts and the normalization-sensitivity table. Ask: “For fictional two-group protein intensities and known simulation truth, identify the declared scale, primary versus alternative normalization, minimum observed samples per group, Welch test, BH testing family and separate effect-size display rule. Which proteins are untested and why? Distinguish complete-case PCA from the observed-value tests. Name versions and settings only when recorded.” Confirm against <code>scripts/python/run_workflow.py</code> and saved tables.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

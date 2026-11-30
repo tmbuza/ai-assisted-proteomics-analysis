@@ -24,3 +24,7 @@ Find `UBI01843` in the abundance table. Match each column to its metadata row. C
 This table has **42.82% missing measurements**. The workflow uses observed values and requires enough observations in both groups. A protein absent from one entire group may be biologically interesting, but it does not receive an ordinary Welch test here. Missingness can bias observed means; avoiding imputation does not eliminate that bias.
 
 **Your task:** record the measurement scale, missing-value representation and meaning of the protein identifier before running any command.
+
+### AI-assisted input inspection
+
+After tracing one protein and sample yourself, provide a small excerpt from `data/ubiquitin/protein-abundance.tsv`, `sample-metadata.tsv`, `study-metadata.json` and any source notes. Ask: “For the exploratory Ctrl versus Ubi4 affinity-enrichment subset, identify measurement scale, protein-group ID, contrast and replicate unit, missing-value and zero policies, and prior normalization only where documented. What cannot be established about biological independence or upstream protein identification? Name the source behind each answer; do not turn a group ID into a unique gene.” Check against the original records.

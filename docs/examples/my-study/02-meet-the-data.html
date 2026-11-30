@@ -323,8 +323,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#ai-assisted-input-inspection" id="toc-ai-assisted-input-inspection" class="nav-link active" data-scroll-target="#ai-assisted-input-inspection">AI-assisted input inspection</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -360,8 +366,12 @@ study-metadata.json</code></pre>
 <div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-c</span> <span class="st">"from shutil import copyfile; copyfile('templates/study-metadata.json','data/my-study/study-metadata.json')"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>Edit every <code>REPLACE_ME</code> field, including the groups, scale, normalization, replicate type and source. Set <code>input_scale</code> to <code>linear</code> or <code>log2</code>. Set <code>normalization</code> to <code>none</code> or <code>median</code> with a study-specific rationale. Do not log an already logged table. Set <code>zero_is_missing</code> explicitly; this is a scientific input decision, not an automatic cleanup option.</p>
 <p>Check upstream contaminant, reverse/decoy and site-only flags before creating the input. The workflow cannot recover flags discarded during export.</p>
+<section id="ai-assisted-input-inspection" class="level3">
+<h3 class="anchored" data-anchor-id="ai-assisted-input-inspection">AI-assisted input inspection</h3>
+<p>After tracing one protein and sample yourself, provide a small excerpt from <code>data/my-study/protein-abundance.tsv</code>, <code>sample-metadata.tsv</code>, <code>study-metadata.json</code> and any source notes. Remove private sample identifiers or restricted study details first. Ask: “For your documented experimental unit, groups and measured abundance scale, identify measurement scale, protein-group ID, contrast and replicate unit, missing-value and zero policies, and prior normalization only where documented. What cannot be established about biological independence or upstream protein identification? Name the source behind each answer; do not turn a group ID into a unique gene.” Check against the original records.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

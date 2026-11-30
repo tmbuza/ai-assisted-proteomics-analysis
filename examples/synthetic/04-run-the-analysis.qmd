@@ -35,3 +35,7 @@ python scripts/python/prepare_synthetic.py
 ```
 
 After changing inputs, rerun input checks, analysis and verification. Re-render Quarto to refresh the published figures.
+
+### AI-assisted method check
+
+After the completed run, supply `results/synthetic/tables/parameters.json`, `analysis-summary.json`, `run-record.json`, coverage counts and the normalization-sensitivity table. Ask: “For fictional two-group protein intensities and known simulation truth, identify the declared scale, primary versus alternative normalization, minimum observed samples per group, Welch test, BH testing family and separate effect-size display rule. Which proteins are untested and why? Distinguish complete-case PCA from the observed-value tests. Name versions and settings only when recorded.” Confirm against `scripts/python/run_workflow.py` and saved tables.

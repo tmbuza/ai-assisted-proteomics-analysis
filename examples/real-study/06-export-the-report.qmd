@@ -19,6 +19,28 @@ Use `templates/proteomics-report.qmd` for an editable narrative. Explain:
 
 Cite Zhang et al. and DEP. State prominently that the experiment measures affinity enrichment and that biological independence is not established by the supplied design. Keep results exploratory and do not present the flagged protein groups as validated interactors.
 
+::: {.callout-tip icon=false}
+## AI-assisted report review
+
+**Write your own draft first.** Share a brief excerpt and only the relevant permitted evidence.
+
+```text
+Strengthen the technical depth of this proteomics report section without expanding its scope. Before rewriting it:
+1. Identify what an experienced proteomics analyst would check or explain that is missing.
+2. Name the protein-abundance input, sample and study metadata, provenance, saved outputs and methods documentation needed for each claim.
+3. Name the methods and software actually used, including scale, missingness, coverage, primary/alternative normalization, Welch test, BH family, contrast, versions and parameters where recorded.
+4. Suggest independent checks for the effect, uncertainty and adjustment, and state what those checks cannot validate.
+
+Revise only claims supported by the supplied materials. Separate observed measurements, fitted results and biological interpretation. State limitations and flag missing evidence instead of inventing values or adding analyses. Do not infer direct binding or independent biological replicates from these tables alone.
+
+Section to revise: [paste your draft excerpt]
+Study question and data: [paste contrast, experimental unit and abundance scale]
+Available evidence: [paste de-identified rows, run record, verifier and source notes]
+```
+
+For this example, check `data/ubiquitin/`, `results/ubiquitin/tables/` and the verifier output yourself. Record the AI assistance, changes you accepted and checks you performed in your editable report.
+:::
+
 ## Final learner check
 
 Can another reader identify the input files, rerun your commands, reproduce a checked protein and understand why the conclusion is limited? If yes, you have an explainable analysis rather than a list of plots.

@@ -39,6 +39,10 @@ Name the checked protein and insert its verifier output. Explain what numerical 
 
 Discuss measurement completeness, experimental replication and alternative explanations. Do not present an association as causation or a selected protein as a validated biomarker.
 
+# AI assistance
+
+Describe the draft excerpt and evidence supplied, suggestions adopted or rejected, and the source files and independent checks used to verify the final wording. State any claim that remains unresolved.
+
 # Reproducibility
 
 Record commands, software versions, settings, provenance and run records.

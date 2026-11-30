@@ -9,4 +9,26 @@ Review the generated draft and use `templates/proteomics-report.qmd` for an edit
 
 Keep the experimental unit, contrast direction, upstream processing, missingness strategy, normalization, testing family and limitations explicit. Embed the independent verification output and report the sensitivity comparison even when it weakens the preferred conclusion.
 
+::: {.callout-tip icon=false}
+## AI-assisted report review
+
+**Write your own draft first.** Share a brief excerpt and only the relevant permitted evidence. Remove private sample identifiers or restricted study details first.
+
+```text
+Strengthen the technical depth of this proteomics report section without expanding its scope. Before rewriting it:
+1. Identify what an experienced proteomics analyst would check or explain that is missing.
+2. Name the protein-abundance input, sample and study metadata, provenance, saved outputs and methods documentation needed for each claim.
+3. Name the methods and software actually used, including scale, missingness, coverage, primary/alternative normalization, Welch test, BH family, contrast, versions and parameters where recorded.
+4. Suggest independent checks for the effect, uncertainty and adjustment, and state what those checks cannot validate.
+
+Revise only claims supported by the supplied materials. Separate observed measurements, fitted results and biological interpretation. State limitations and flag missing evidence instead of inventing values or adding analyses. Do not infer direct binding or independent biological replicates from these tables alone.
+
+Section to revise: [paste your draft excerpt]
+Study question and data: [paste contrast, experimental unit and abundance scale]
+Available evidence: [paste de-identified rows, run record, verifier and source notes]
+```
+
+For this example, check `data/my-study/`, `results/my-study/tables/` and the verifier output yourself. Record the AI assistance, changes you accepted and checks you performed in your editable report.
+:::
+
 Learner reports and private study inputs are ignored by Git. Reusable templates and public examples belong in the guide repository.

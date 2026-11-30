@@ -296,7 +296,10 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#know-where-the-measurements-came-from" id="toc-know-where-the-measurements-came-from" class="nav-link active" data-scroll-target="#know-where-the-measurements-came-from">Know where the measurements came from</a></li>
   <li><a href="#open-these-files" id="toc-open-these-files" class="nav-link" data-scroll-target="#open-these-files">Open these files</a></li>
   <li><a href="#follow-one-measurement" id="toc-follow-one-measurement" class="nav-link" data-scroll-target="#follow-one-measurement">Follow one measurement</a></li>
-  <li><a href="#why-missingness-matters" id="toc-why-missingness-matters" class="nav-link" data-scroll-target="#why-missingness-matters">Why missingness matters</a></li>
+  <li><a href="#why-missingness-matters" id="toc-why-missingness-matters" class="nav-link" data-scroll-target="#why-missingness-matters">Why missingness matters</a>
+  <ul class="collapse">
+  <li><a href="#ai-assisted-input-inspection" id="toc-ai-assisted-input-inspection" class="nav-link" data-scroll-target="#ai-assisted-input-inspection">AI-assisted input inspection</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -368,8 +371,12 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="why-missingness-matters">Why missingness matters</h2>
 <p>This table has <strong>42.82% missing measurements</strong>. The workflow uses observed values and requires enough observations in both groups. A protein absent from one entire group may be biologically interesting, but it does not receive an ordinary Welch test here. Missingness can bias observed means; avoiding imputation does not eliminate that bias.</p>
 <p><strong>Your task:</strong> record the measurement scale, missing-value representation and meaning of the protein identifier before running any command.</p>
+<section id="ai-assisted-input-inspection" class="level3">
+<h3 class="anchored" data-anchor-id="ai-assisted-input-inspection">AI-assisted input inspection</h3>
+<p>After tracing one protein and sample yourself, provide a small excerpt from <code>data/ubiquitin/protein-abundance.tsv</code>, <code>sample-metadata.tsv</code>, <code>study-metadata.json</code> and any source notes. Ask: “For the exploratory Ctrl versus Ubi4 affinity-enrichment subset, identify measurement scale, protein-group ID, contrast and replicate unit, missing-value and zero policies, and prior normalization only where documented. What cannot be established about biological independence or upstream protein identification? Name the source behind each answer; do not turn a group ID into a unique gene.” Check against the original records.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

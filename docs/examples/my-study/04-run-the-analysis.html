@@ -323,8 +323,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#ai-assisted-method-check" id="toc-ai-assisted-method-check" class="nav-link active" data-scroll-target="#ai-assisted-method-check">AI-assisted method check</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -353,8 +359,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The primary normalization comes from your study metadata. The workflow also repeats the analysis with the other supported normalization and saves the sensitivity comparison. Predeclare the primary method using the measurement process and design; do not choose it from the discovery count.</p>
 <p>This is a simple observed-value Welch workflow. It does not fit batch covariates, borrow variance information across proteins, model dropout, distinguish peptide-level errors or perform causal inference. With few replicates, a specialized proteomics method may be preferable; see the appendix.</p>
 <p><strong>Deliverable:</strong> preserved input provenance, recorded parameters, saved tables and reviewed figures.</p>
+<section id="ai-assisted-method-check" class="level3">
+<h3 class="anchored" data-anchor-id="ai-assisted-method-check">AI-assisted method check</h3>
+<p>After the completed run, supply <code>results/my-study/tables/parameters.json</code>, <code>analysis-summary.json</code>, <code>run-record.json</code>, coverage counts and the normalization-sensitivity table. Ask: “For your documented experimental unit, groups and measured abundance scale, identify the declared scale, primary versus alternative normalization, minimum observed samples per group, Welch test, BH testing family and separate effect-size display rule. Which proteins are untested and why? Distinguish complete-case PCA from the observed-value tests. Name versions and settings only when recorded.” Confirm against <code>scripts/python/run_workflow.py</code> and saved tables.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

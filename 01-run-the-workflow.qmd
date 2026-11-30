@@ -48,3 +48,9 @@ There is **no inferential imputation**, no automated sample removal and no hidde
 | `figures/*.png` | Fourteen explanatory figure families |
 
 Rerunning a workflow overwrites its named outputs in the selected result folder. Use a separate output folder for an intentional alternative analysis. Keep private data in `data/my-study/` and reports in ignored `reports/`.
+
+## Use AI to review evidence
+
+First calculate or describe a result yourself. Supply only the relevant permitted metadata, exact protein row, missingness and sample coverage, primary and alternative normalization, the run record and source notes. Ask what an experienced proteomics analyst would check, which files support the claim, which method and versions were used, and which arithmetic can be reproduced independently. Check the answer against the raw and saved tables before adopting it. A passing verifier supports the numerical calculation; it cannot establish biological independence, upstream identification accuracy or a binding mechanism.
+
+The Meet, Run, Verify and Write pages adapt these questions to each dataset. Each Write page includes a copyable prompt for strengthening a draft without expanding its analysis.

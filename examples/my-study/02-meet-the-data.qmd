@@ -25,3 +25,7 @@ python -c "from shutil import copyfile; copyfile('templates/study-metadata.json'
 Edit every `REPLACE_ME` field, including the groups, scale, normalization, replicate type and source. Set `input_scale` to `linear` or `log2`. Set `normalization` to `none` or `median` with a study-specific rationale. Do not log an already logged table. Set `zero_is_missing` explicitly; this is a scientific input decision, not an automatic cleanup option.
 
 Check upstream contaminant, reverse/decoy and site-only flags before creating the input. The workflow cannot recover flags discarded during export.
+
+### AI-assisted input inspection
+
+After tracing one protein and sample yourself, provide a small excerpt from `data/my-study/protein-abundance.tsv`, `sample-metadata.tsv`, `study-metadata.json` and any source notes. Remove private sample identifiers or restricted study details first. Ask: “For your documented experimental unit, groups and measured abundance scale, identify measurement scale, protein-group ID, contrast and replicate unit, missing-value and zero policies, and prior normalization only where documented. What cannot be established about biological independence or upstream protein identification? Name the source behind each answer; do not turn a group ID into a unique gene.” Check against the original records.

@@ -36,3 +36,7 @@ The adjusted p-value uses the whole tested family; you cannot recover it by corr
 Compare primary and alternative normalization. Inspect individual points and missingness. A PASS validates agreement between calculations; it cannot resolve sample dependence, nonrandom missingness or upstream protein-identification errors.
 
 > AI prompt: Critique this paragraph using the result table and study metadata. Identify unsupported claims and explain which limitation could change the interpretation.
+
+### AI-assisted evidence review
+
+First run the independent verifier and draft your own result sentence. Provide the exact protein row from `results/synthetic/tables/differential-abundance.tsv`, relevant observed and normalized values, sample metadata, `normalization-sensitivity.tsv`, `run-record.json` and verifier output. Ask: “For fictional two-group protein intensities and known simulation truth, separate measured observations, estimated log2 difference, Welch uncertainty and BH-adjusted evidence from biological interpretation. Identify the supporting file and contrast for every number. What independent calculation could be repeated, and what does a PASS not validate? Flag unjustified interaction, whole-cell abundance, biomarker or independence claims.” Recheck each suggestion in the source and results.

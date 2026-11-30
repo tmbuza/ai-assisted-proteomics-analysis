@@ -14,3 +14,7 @@ Write a paragraph that answers the question while stating the observed effect an
 > AI prompt: Check this explanation against the supplied tables and metadata. Point out unsupported mechanisms, confusion between enrichment and abundance, misuse of missing values, or omitted sample dependence. Do not add new findings.
 
 **Deliverable:** one checked protein and a defensible explanation rather than an unreviewed significance list.
+
+### AI-assisted evidence review
+
+First run the independent verifier and draft your own result sentence. Provide the exact protein row from `results/my-study/tables/differential-abundance.tsv`, relevant observed and normalized values, sample metadata, `normalization-sensitivity.tsv`, `run-record.json` and verifier output. Remove private sample identifiers or restricted study details first. Ask: “For your documented experimental unit, groups and measured abundance scale, separate measured observations, estimated log2 difference, Welch uncertainty and BH-adjusted evidence from biological interpretation. Identify the supporting file and contrast for every number. What independent calculation could be repeated, and what does a PASS not validate? Flag unjustified interaction, whole-cell abundance, biomarker or independence claims.” Recheck each suggestion in the source and results.

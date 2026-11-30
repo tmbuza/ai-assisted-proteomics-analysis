@@ -37,3 +37,7 @@ python scripts/python/prepare_real_study.py
 This optional preparation command downloads pinned R data files and reads them with pyreadr. It validates source checksums before export. It needs internet access, but no R installation. Provenance is saved under `data/provenance/ubiquitin/`.
 
 After changing inputs, rerun input checks, analysis and verification. Re-render Quarto to refresh the published figures.
+
+### AI-assisted method check
+
+After the completed run, supply `results/ubiquitin/tables/parameters.json`, `analysis-summary.json`, `run-record.json`, coverage counts and the normalization-sensitivity table. Ask: “For the exploratory Ctrl versus Ubi4 affinity-enrichment subset, identify the declared scale, primary versus alternative normalization, minimum observed samples per group, Welch test, BH testing family and separate effect-size display rule. Which proteins are untested and why? Distinguish complete-case PCA from the observed-value tests. Name versions and settings only when recorded.” Confirm against `scripts/python/run_workflow.py` and saved tables.

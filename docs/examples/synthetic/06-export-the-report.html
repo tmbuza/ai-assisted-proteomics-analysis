@@ -369,6 +369,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>the independent verification and the conclusions it cannot validate.</li>
 </ul>
 <p>Include the known simulation structure and keep fictional protein labels explicit. Compare discoveries with the separate truth table if you want to evaluate recovery; do not use truth to select the inferential model after seeing results.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+AI-assisted report review
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Write your own draft first.</strong> Share a brief excerpt and only the relevant permitted evidence.</p>
+<pre class="text"><code>Strengthen the technical depth of this proteomics report section without expanding its scope. Before rewriting it:
+1. Identify what an experienced proteomics analyst would check or explain that is missing.
+2. Name the protein-abundance input, sample and study metadata, provenance, saved outputs and methods documentation needed for each claim.
+3. Name the methods and software actually used, including scale, missingness, coverage, primary/alternative normalization, Welch test, BH family, contrast, versions and parameters where recorded.
+4. Suggest independent checks for the effect, uncertainty and adjustment, and state what those checks cannot validate.
+
+Revise only claims supported by the supplied materials. Separate observed measurements, fitted results and biological interpretation. State limitations and flag missing evidence instead of inventing values or adding analyses. Do not infer direct binding or independent biological replicates from these tables alone.
+
+Section to revise: [paste your draft excerpt]
+Study question and data: [paste contrast, experimental unit and abundance scale]
+Available evidence: [paste de-identified rows, run record, verifier and source notes]</code></pre>
+<p>For this example, check <code>data/synthetic/</code>, <code>results/synthetic/tables/</code> and the verifier output yourself. Record the AI assistance, changes you accepted and checks you performed in your editable report.</p>
+</div>
+</div>
 </section>
 <section id="final-learner-check" class="level2">
 <h2 class="anchored" data-anchor-id="final-learner-check">Final learner check</h2>

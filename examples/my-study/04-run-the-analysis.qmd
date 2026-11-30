@@ -12,3 +12,7 @@ The primary normalization comes from your study metadata. The workflow also repe
 This is a simple observed-value Welch workflow. It does not fit batch covariates, borrow variance information across proteins, model dropout, distinguish peptide-level errors or perform causal inference. With few replicates, a specialized proteomics method may be preferable; see the appendix.
 
 **Deliverable:** preserved input provenance, recorded parameters, saved tables and reviewed figures.
+
+### AI-assisted method check
+
+After the completed run, supply `results/my-study/tables/parameters.json`, `analysis-summary.json`, `run-record.json`, coverage counts and the normalization-sensitivity table. Ask: “For your documented experimental unit, groups and measured abundance scale, identify the declared scale, primary versus alternative normalization, minimum observed samples per group, Welch test, BH testing family and separate effect-size display rule. Which proteins are untested and why? Distinguish complete-case PCA from the observed-value tests. Name versions and settings only when recorded.” Confirm against `scripts/python/run_workflow.py` and saved tables.

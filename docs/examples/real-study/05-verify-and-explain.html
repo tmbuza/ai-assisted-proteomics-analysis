@@ -331,7 +331,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#recalculate-one-protein" id="toc-recalculate-one-protein" class="nav-link active" data-scroll-target="#recalculate-one-protein">Recalculate one protein</a></li>
   <li><a href="#explain-the-calculation" id="toc-explain-the-calculation" class="nav-link" data-scroll-target="#explain-the-calculation">Explain the calculation</a></li>
   <li><a href="#write-an-explanation-supported-by-the-data" id="toc-write-an-explanation-supported-by-the-data" class="nav-link" data-scroll-target="#write-an-explanation-supported-by-the-data">Write an explanation supported by the data</a></li>
-  <li><a href="#challenge-your-conclusion" id="toc-challenge-your-conclusion" class="nav-link" data-scroll-target="#challenge-your-conclusion">Challenge your conclusion</a></li>
+  <li><a href="#challenge-your-conclusion" id="toc-challenge-your-conclusion" class="nav-link" data-scroll-target="#challenge-your-conclusion">Challenge your conclusion</a>
+  <ul class="collapse">
+  <li><a href="#ai-assisted-evidence-review" id="toc-ai-assisted-evidence-review" class="nav-link" data-scroll-target="#ai-assisted-evidence-review">AI-assisted evidence review</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -420,8 +423,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <blockquote class="blockquote">
 <p>AI prompt: Critique this paragraph using the result table and study metadata. Identify unsupported claims and explain which limitation could change the interpretation.</p>
 </blockquote>
+<section id="ai-assisted-evidence-review" class="level3">
+<h3 class="anchored" data-anchor-id="ai-assisted-evidence-review">AI-assisted evidence review</h3>
+<p>First run the independent verifier and draft your own result sentence. Provide the exact protein row from <code>results/ubiquitin/tables/differential-abundance.tsv</code>, relevant observed and normalized values, sample metadata, <code>normalization-sensitivity.tsv</code>, <code>run-record.json</code> and verifier output. Ask: “For the exploratory Ctrl versus Ubi4 affinity-enrichment subset, separate measured observations, estimated log2 difference, Welch uncertainty and BH-adjusted evidence from biological interpretation. Identify the supporting file and contrast for every number. What independent calculation could be repeated, and what does a PASS not validate? Flag unjustified interaction, whole-cell abundance, biomarker or independence claims.” Recheck each suggestion in the source and results.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
