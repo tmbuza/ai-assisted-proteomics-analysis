@@ -1,0 +1,1193 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "AI-Assisted Proteomics Analysis with Python",
+    "section": "",
+    "text": "Choose your starting point\nAI-assisted analysis starts with a clear question and ends with a result you have checked. This guide takes quantified protein abundance tables through quality checks, exploratory plots, a documented two-group comparison and a portable report.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>AI-Assisted Proteomics Analysis with Python</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#choose-your-starting-point",
+    "href": "index.html#choose-your-starting-point",
+    "title": "AI-Assisted Proteomics Analysis with Python",
+    "section": "",
+    "text": "Example\nWhat you learn\nStart\n\n\n\n\nSynthetic practice\nKnown simulated changes, sample variability, missingness and a verifiable comparison\nDefine\n\n\nUbiquitin enrichment\nReal MaxQuant LFQ protein groups and an exploratory Ubi4–control comparison\nDefine\n\n\nYour own study\nApply the input contract and decide whether this model fits your design\nDefine",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>AI-Assisted Proteomics Analysis with Python</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#what-this-workflow-covers",
+    "href": "index.html#what-this-workflow-covers",
+    "title": "AI-Assisted Proteomics Analysis with Python",
+    "section": "What this workflow covers",
+    "text": "What this workflow covers\nYou will produce 14 PNG figure families per bundled dataset, saved analysis tables and an independent verification of one protein. The main method is a transparent two-sided Welch t-test on observed log2 measurements, with Benjamini–Hochberg correction across all valid tests. It supports an independent, unpaired two-group design.\nThe published example uses a six-sample subset of the DEP UbiLength data from Zhang and colleagues (Zhang et al. 2017; Dijkstra, Smits, and Huber 2026). Its outcome is affinity enrichment, which is different from whole-cell differential abundance. The supplied design table labels experimental replicates but does not establish independent biological sampling; its statistical results are therefore exploratory and conditional on the independence assumption.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>AI-Assisted Proteomics Analysis with Python</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#where-the-workflow-starts",
+    "href": "index.html#where-the-workflow-starts",
+    "title": "AI-Assisted Proteomics Analysis with Python",
+    "section": "Where the workflow starts",
+    "text": "Where the workflow starts\nPeptide identification, target–decoy error control, protein inference and quantification have already happened upstream. This guide does not reprocess raw spectra or estimate identification FDR. It also does not provide a universal pipeline for TMT multiplexes, phosphoproteomics, paired samples or longitudinal studies. See the appendix before adapting it to those designs.\nBegin with setup, then work through synthetic practice before drawing biological conclusions from real data.\n\n\n\n\nDijkstra, Jelmer, Arne Smits, and Wolfgang Huber. 2026. DEP: Differential Enrichment Analysis of Proteomics Data. https://doi.org/10.18129/B9.bioc.DEP.\n\n\nZhang, Xiaofei, Arne H. Smits, Gabrielle B. A. van Tilburg, Pascal W. T. C. Jansen, Matthew M. Makowski, Huib Ovaa, and Michiel Vermeulen. 2017. “An Interaction Landscape of Ubiquitin Signaling.” Molecular Cell 65 (5): 941–955.e8. https://doi.org/10.1016/j.molcel.2017.01.004.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>AI-Assisted Proteomics Analysis with Python</span>"
+    ]
+  },
+  {
+    "objectID": "00-setup.html",
+    "href": "00-setup.html",
+    "title": "Set up the project",
+    "section": "",
+    "text": "1. Open the complete project\nDownload the ai-assisted-proteomics-analysis.zip supplied with this guide and extract it. In VS Code choose File → Open Folder and open ai-assisted-proteomics-analysis. The folder should contain _quarto.yml, requirements.txt, data/, scripts/ and examples/. Choose Terminal → New Terminal.\nRun every guide command from this main project folder. The commands below operate on the bundled tables; you do not need raw mass spectrometry files or an R installation.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Set up the project</span>"
+    ]
+  },
+  {
+    "objectID": "00-setup.html#create-a-python-environment",
+    "href": "00-setup.html#create-a-python-environment",
+    "title": "Set up the project",
+    "section": "2. Create a Python environment",
+    "text": "2. Create a Python environment\nUse Python 3.11 or newer. Check the selected interpreter:\npython --version\npython -m venv .venv\nOn macOS or Linux activate it:\nsource .venv/bin/activate\nOn Windows PowerShell:\n.venv\\Scripts\\Activate.ps1\nIf macOS provides python3 rather than python, use python3 to create the environment; use python after activation. In VS Code choose Python: Select Interpreter and select .venv.\npython -m pip install --upgrade pip\npython -m pip install -r requirements.txt\npython -m pip check\nA successful dependency check reports no broken requirements. For the exact versions used to build these examples, use requirements-tested.txt instead of requirements.txt. The tested versions were exercised on Linux with Python 3.12; other platforms may resolve different versions.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Set up the project</span>"
+    ]
+  },
+  {
+    "objectID": "00-setup.html#confirm-the-analysis-tools-load",
+    "href": "00-setup.html#confirm-the-analysis-tools-load",
+    "title": "Set up the project",
+    "section": "3. Confirm the analysis tools load",
+    "text": "3. Confirm the analysis tools load\npython -c \"import numpy, pandas, scipy, statsmodels, sklearn, matplotlib, seaborn; print('Analysis tools loaded')\"\nNumPy and pandas handle tables, SciPy supplies probability distributions, statsmodels adjusts p-values, scikit-learn performs PCA, and Matplotlib/seaborn draw the figures. pyreadr is used only to recreate the published inputs from the DEP data snapshot; it does not require R.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Set up the project</span>"
+    ]
+  },
+  {
+    "objectID": "00-setup.html#run-a-first-check",
+    "href": "00-setup.html#run-a-first-check",
+    "title": "Set up the project",
+    "section": "4. Run a first check",
+    "text": "4. Run a first check\npython scripts/python/check_inputs.py data/synthetic\nExpected: 1,200 proteins, 16 samples, eight Control and eight Treatment samples. If this fails, stop and resolve the file path or input problem before running an analysis.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Set up the project</span>"
+    ]
+  },
+  {
+    "objectID": "00-setup.html#preview-the-guide",
+    "href": "00-setup.html#preview-the-guide",
+    "title": "Set up the project",
+    "section": "5. Preview the guide",
+    "text": "5. Preview the guide\nInstall Quarto, then run:\nquarto preview\nTo build the website into docs/:\nquarto render\nThe guide displays saved results. Rendering does not rerun Python; run the workflow first whenever you change inputs or analysis code. Re-render afterward to update the copies published under docs/.\n\n\n\n\n\n\nTip\n\n\n\nIf the terminal cannot find data/synthetic, check the current folder. If imports fail, check that the terminal and VS Code use the same .venv interpreter.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Set up the project</span>"
+    ]
+  },
+  {
+    "objectID": "01-run-the-workflow.html",
+    "href": "01-run-the-workflow.html",
+    "title": "Run the workflow",
+    "section": "",
+    "text": "A reproducible first run\nFrom the main project folder, after activating your environment:\nThe first command checks the input contract. The second saves results and figures. The third recalculates a protein independently from input values. The fourth builds a portable HTML report with embedded figures; open it in a browser.\nFor the published enrichment example:",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Run the workflow</span>"
+    ]
+  },
+  {
+    "objectID": "01-run-the-workflow.html#a-reproducible-first-run",
+    "href": "01-run-the-workflow.html#a-reproducible-first-run",
+    "title": "Run the workflow",
+    "section": "",
+    "text": "python scripts/python/check_inputs.py data/synthetic\npython scripts/python/run_workflow.py data/synthetic results/synthetic\npython scripts/python/verify_protein.py data/synthetic results/synthetic SYN00001\npython scripts/python/create_report.py results/synthetic reports/synthetic-report.html\n\n\npython scripts/python/check_inputs.py data/ubiquitin\npython scripts/python/run_workflow.py data/ubiquitin results/ubiquitin\npython scripts/python/verify_protein.py data/ubiquitin results/ubiquitin UBI01843\npython scripts/python/create_report.py results/ubiquitin reports/ubiquitin-report.html",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Run the workflow</span>"
+    ]
+  },
+  {
+    "objectID": "01-run-the-workflow.html#what-happens-inside-the-analysis",
+    "href": "01-run-the-workflow.html#what-happens-inside-the-analysis",
+    "title": "Run the workflow",
+    "section": "What happens inside the analysis",
+    "text": "What happens inside the analysis\n\nValidate identifiers, declared scale, groups and design. The script reorders metadata to abundance columns; it never matches rows by position alone.\nLog2-transform positive linear intensities. Missing values remain missing.\nIdentify coverage-eligible proteins: at least three observed samples in each synthetic group, or two in each published-study group.\nApply the declared normalization. Synthetic sample medians are aligned using coverage-eligible proteins. The published LFQ values receive no additional centering in the primary analysis.\nEstimate observed group means and their difference; run Welch tests when counts and variance permit. Keep every protein in the output with a tested/untested status.\nApply BH correction to all finite tests. Mark proteins with adjusted p ≤ 0.05; separately highlight those also having |log2 fold change| ≥ 1.\nMake PCA and correlations from complete, variable proteins only. Repeat the analysis with the alternative normalization as a sensitivity check.\n\nThere is no inferential imputation, no automated sample removal and no hidden covariate adjustment.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Run the workflow</span>"
+    ]
+  },
+  {
+    "objectID": "01-run-the-workflow.html#find-your-outputs",
+    "href": "01-run-the-workflow.html#find-your-outputs",
+    "title": "Run the workflow",
+    "section": "Find your outputs",
+    "text": "Find your outputs\n\n\n\n\n\n\n\nOutput\nPurpose\n\n\n\n\ntables/differential-abundance.tsv\nEvery protein’s coverage, effect, uncertainty, p-value, adjusted p-value and test status\n\n\ntables/normalized-abundance.tsv\nMeasurements used for the primary comparison\n\n\ntables/sample-qc.tsv\nCoverage, sample medians and offsets\n\n\ntables/pca-input.tsv, pca-scores.tsv\nExact PCA input and scores\n\n\ntables/normalization-sensitivity.tsv\nPrimary and alternative effects and decisions\n\n\ntables/analysis-summary.json\nCounts and analysis scope\n\n\ntables/parameters.json, run-record.json\nSettings, package versions and input/script checksums\n\n\nfigures/*.png\nFourteen explanatory figure families\n\n\n\nRerunning a workflow overwrites its named outputs in the selected result folder. Use a separate output folder for an intentional alternative analysis. Keep private data in data/my-study/ and reports in ignored reports/.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Run the workflow</span>"
+    ]
+  },
+  {
+    "objectID": "01-run-the-workflow.html#use-ai-to-review-evidence",
+    "href": "01-run-the-workflow.html#use-ai-to-review-evidence",
+    "title": "Run the workflow",
+    "section": "Use AI to review evidence",
+    "text": "Use AI to review evidence\nFirst calculate or describe a result yourself. Supply only the relevant permitted metadata, exact protein row, missingness and sample coverage, primary and alternative normalization, the run record and source notes. Ask what an experienced proteomics analyst would check, which files support the claim, which method and versions were used, and which arithmetic can be reproduced independently. Check the answer against the raw and saved tables before adopting it. A passing verifier supports the numerical calculation; it cannot establish biological independence, upstream identification accuracy or a binding mechanism.\nThe Meet, Run, Verify and Write pages adapt these questions to each dataset. Each Write page includes a copyable prompt for strengthening a draft without expanding its analysis.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Run the workflow</span>"
+    ]
+  },
+  {
+    "objectID": "02-write-the-report.html",
+    "href": "02-write-the-report.html",
+    "title": "Write the report",
+    "section": "",
+    "text": "Generate an evidence-based draft\nThe report includes recorded methods, summary counts, top protein results and embedded PNG figures. It reads saved outputs; it does not rerun statistical tests. Open the HTML file in your browser and edit your interpretation in the reusable templates/proteomics-report.qmd if you want a narrative Quarto report.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Write the report</span>"
+    ]
+  },
+  {
+    "objectID": "02-write-the-report.html#generate-an-evidence-based-draft",
+    "href": "02-write-the-report.html#generate-an-evidence-based-draft",
+    "title": "Write the report",
+    "section": "",
+    "text": "python scripts/python/create_report.py results/synthetic reports/synthetic-report.html",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Write the report</span>"
+    ]
+  },
+  {
+    "objectID": "02-write-the-report.html#add-the-scientific-explanation",
+    "href": "02-write-the-report.html#add-the-scientific-explanation",
+    "title": "Write the report",
+    "section": "Add the scientific explanation",
+    "text": "Add the scientific explanation\nYour report should answer these questions in connected prose:\n\nWhat comparison was planned, and what is the experimental unit?\nWhere did the table come from, and how were proteins identified, grouped and quantified?\nHow much information was missing, and which measurements entered the tests?\nWhy was this normalization chosen? What changed under the alternative?\nHow large are the observed effects, and how uncertain are they?\nWhat does independent verification establish, and what remains unresolved?\n\nUse figure captions to identify the input subset, transformation, normalization, selection rule and uncertainty display. State that nominal intervals for selected proteins are not corrected for selection or multiple comparisons.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Write the report</span>"
+    ]
+  },
+  {
+    "objectID": "02-write-the-report.html#use-ai-as-a-writing-assistant",
+    "href": "02-write-the-report.html#use-ai-as-a-writing-assistant",
+    "title": "Write the report",
+    "section": "Use AI as a writing assistant",
+    "text": "Use AI as a writing assistant\n\nUsing only the attached summary and result tables, draft a results paragraph. State the comparison direction, tested protein count, effect sizes and adjusted p-values. Distinguish enrichment from whole-cell abundance. Mark missing study-design information explicitly and do not infer causation or direct binding.\n\nBefore accepting the draft, check every number against the saved table and delete any unsupported mechanism, pathway or biomarker claim. A plot is evidence of the displayed measurements; it is not independent validation of the analysis.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Write the report</span>"
+    ]
+  },
+  {
+    "objectID": "02-write-the-report.html#keep-a-reproducibility-record",
+    "href": "02-write-the-report.html#keep-a-reproducibility-record",
+    "title": "Write the report",
+    "section": "Keep a reproducibility record",
+    "text": "Keep a reproducibility record\nSave input provenance, analysis settings, run records, the verification output and the report together. A source checksum confirms which bytes were analyzed; it does not establish that the samples or measurements are scientifically appropriate.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Write the report</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/00-start-here.html",
+    "href": "examples/synthetic/00-start-here.html",
+    "title": "Define the question",
+    "section": "",
+    "text": "Start with the scientific comparison\nSynthetic practice\nWhich fictional proteins differ between Treatment and Control after accounting for sample-wide shifts?\nThe measurements are fictional. Eight independent simulated biological replicates per group provide a controlled setting for practicing analysis and checking recovery of known changes.",
+    "crumbs": [
+      "Synthetic practice",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Define the question</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/00-start-here.html#start-with-the-scientific-comparison",
+    "href": "examples/synthetic/00-start-here.html#start-with-the-scientific-comparison",
+    "title": "Define the question",
+    "section": "",
+    "text": "Decision\nThis example\n\n\n\n\nInput\n1,200 protein groups × 16 samples\n\n\nComparison\nTreatment minus Control on the log2 scale\n\n\nPrimary normalization\nmedian\n\n\nTest\nTwo-sided Welch test on observed log2 measurements\n\n\nMultiple testing\nBH across 1,169 valid protein tests\n\n\nHighlight rule\nAdjusted p ≤ 0.05 and absolute log2 fold change ≥ 1",
+    "crumbs": [
+      "Synthetic practice",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Define the question</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/00-start-here.html#decide-what-the-answer-means",
+    "href": "examples/synthetic/00-start-here.html#decide-what-the-answer-means",
+    "title": "Define the question",
+    "section": "Decide what the answer means",
+    "text": "Decide what the answer means\nA simulated change tests the workflow, not a biological mechanism. The separate simulation-truth.tsv describes 100 increased, 100 decreased and 1,000 null proteins. The inference code never reads that truth table.",
+    "crumbs": [
+      "Synthetic practice",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Define the question</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/00-start-here.html#your-task",
+    "href": "examples/synthetic/00-start-here.html#your-task",
+    "title": "Define the question",
+    "section": "Your task",
+    "text": "Your task\nWrite the question in one sentence and state what constitutes a replicate. Name one conclusion the design can support and one that would require additional experiments.\n\nAI prompt: Review this comparison for ambiguities in the experimental unit and outcome. Do not invent sample provenance or infer biology from protein names.\n\nContinue: Preview the results.",
+    "crumbs": [
+      "Synthetic practice",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Define the question</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/01-see-the-result.html",
+    "href": "examples/synthetic/01-see-the-result.html",
+    "title": "Preview the results",
+    "section": "",
+    "text": "Start with the samples\nSynthetic practice\nThe bundled outputs use 1,169 tested protein groups out of 1,200 inputs. 196 meet adjusted p ≤ 0.05; 178 also meet the effect-size cutoff (92 higher, 86 lower). These are protein-group counts, not gene or pathway counts.\nPC1 explains 44.9% of variance among the 597 complete variable protein groups used for PCA. That subset differs from the testing family.",
+    "crumbs": [
+      "Synthetic practice",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Preview the results</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/01-see-the-result.html#start-with-the-samples",
+    "href": "examples/synthetic/01-see-the-result.html#start-with-the-samples",
+    "title": "Preview the results",
+    "section": "",
+    "text": "Start with the samples. Counts refer to observed, unflagged protein groups. Large differences deserve investigation before interpretation; no sample is removed automatically.",
+    "crumbs": [
+      "Synthetic practice",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Preview the results</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/01-see-the-result.html#read-the-missingness-pattern",
+    "href": "examples/synthetic/01-see-the-result.html#read-the-missingness-pattern",
+    "title": "Preview the results",
+    "section": "Read the missingness pattern",
+    "text": "Read the missingness pattern\n\n\n\nRead the missingness pattern. Teal cells in the matrix are missing, and pale grey cells are observed. A separate colour strip identifies sample groups using the legend. Rows are ordered by missing fraction, not biological clustering; the overview may compress individual rows.",
+    "crumbs": [
+      "Synthetic practice",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Preview the results</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/01-see-the-result.html#check-the-normalization-assumption",
+    "href": "examples/synthetic/01-see-the-result.html#check-the-normalization-assumption",
+    "title": "Preview the results",
+    "section": "Check the normalization assumption",
+    "text": "Check the normalization assumption\n\n\n\nCheck the normalization assumption. The primary method aligns sample medians using coverage-eligible proteins. Boxes show observed values, with extreme points hidden for readability. Matching distributions do not prove that normalization preserved biology.",
+    "crumbs": [
+      "Synthetic practice",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Preview the results</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/01-see-the-result.html#connect-missingness-with-abundance",
+    "href": "examples/synthetic/01-see-the-result.html#connect-missingness-with-abundance",
+    "title": "Preview the results",
+    "section": "Connect missingness with abundance",
+    "text": "Connect missingness with abundance\n\n\n\nConnect missingness with abundance. The horizontal axis averages observed values only. It cannot tell you what missing intensities would have been, or prove a single missingness mechanism.",
+    "crumbs": [
+      "Synthetic practice",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Preview the results</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/01-see-the-result.html#explore-sample-structure",
+    "href": "examples/synthetic/01-see-the-result.html#explore-sample-structure",
+    "title": "Preview the results",
+    "section": "Explore sample structure",
+    "text": "Explore sample structure\n\n\n\nExplore sample structure. PCA uses complete variable proteins, with protein-wise centering and no variance scaling. It omits proteins with any missing value and is not a significance test.",
+    "crumbs": [
+      "Synthetic practice",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Preview the results</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/01-see-the-result.html#check-sample-similarity",
+    "href": "examples/synthetic/01-see-the-result.html#check-sample-similarity",
+    "title": "Preview the results",
+    "section": "Check sample similarity",
+    "text": "Check sample similarity\n\n\n\nCheck sample similarity. Pearson correlations use the same complete variable proteins. The colour strip marks sample groups. Broad abundance differences can produce high correlations even when biologically important effects remain; the colour scale spans 0–1 in these examples.",
+    "crumbs": [
+      "Synthetic practice",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Preview the results</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/01-see-the-result.html#compare-effect-size-and-evidence",
+    "href": "examples/synthetic/01-see-the-result.html#compare-effect-size-and-evidence",
+    "title": "Preview the results",
+    "section": "Compare effect size and evidence",
+    "text": "Compare effect size and evidence\n\n\n\nCompare effect size and evidence. The y-axis uses BH-adjusted p-values. Teal and coral points meet both adjusted p ≤ 0.05 and |log2 fold change| ≥ 1. Grey points include proteins failing either cutoff.",
+    "crumbs": [
+      "Synthetic practice",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Preview the results</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/01-see-the-result.html#inspect-abundance-dependent-change",
+    "href": "examples/synthetic/01-see-the-result.html#inspect-abundance-dependent-change",
+    "title": "Preview the results",
+    "section": "Inspect abundance-dependent change",
+    "text": "Inspect abundance-dependent change\n\n\n\nInspect abundance-dependent change. The mean is based on observed normalized values. The legend distinguishes higher and lower proteins meeting both cutoffs from other shown proteins. Dashed lines mark the estimated effect cutoff; low-intensity and incomplete proteins can have less stable effects.",
+    "crumbs": [
+      "Synthetic practice",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Preview the results</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/01-see-the-result.html#inspect-coordinated-patterns",
+    "href": "examples/synthetic/01-see-the-result.html#inspect-coordinated-patterns",
+    "title": "Preview the results",
+    "section": "Inspect coordinated patterns",
+    "text": "Inspect coordinated patterns\n\n\n\nInspect coordinated patterns. The 25 most variable complete proteins are selected without p-values. The top colour strip marks sample groups; rows remain ordered by variance, without clustering. Row z-scores show relative within-protein patterns, not cross-protein absolute abundance.",
+    "crumbs": [
+      "Synthetic practice",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Preview the results</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/01-see-the-result.html#show-effect-uncertainty",
+    "href": "examples/synthetic/01-see-the-result.html#show-effect-uncertainty",
+    "title": "Preview the results",
+    "section": "Show effect uncertainty",
+    "text": "Show effect uncertainty\n\n\n\nShow effect uncertainty. The ten smallest adjusted p-values determine display order. Intervals are nominal 95% Welch intervals; they are not corrected for selecting these proteins.",
+    "crumbs": [
+      "Synthetic practice",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Preview the results</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/01-see-the-result.html#return-to-the-observed-replicates",
+    "href": "examples/synthetic/01-see-the-result.html#return-to-the-observed-replicates",
+    "title": "Preview the results",
+    "section": "Return to the observed replicates",
+    "text": "Return to the observed replicates\n\n\n\nReturn to the observed replicates. The four leading proteins are shown with individual observed values and group means. Missing measurements have not been replaced.",
+    "crumbs": [
+      "Synthetic practice",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Preview the results</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/01-see-the-result.html#inspect-the-meanvariance-relationship",
+    "href": "examples/synthetic/01-see-the-result.html#inspect-the-meanvariance-relationship",
+    "title": "Preview the results",
+    "section": "Inspect the mean–variance relationship",
+    "text": "Inspect the mean–variance relationship\n\n\n\nInspect the mean–variance relationship. Across-sample standard deviation includes group effects as well as measurement noise. It is not an estimate of within-group technical error.",
+    "crumbs": [
+      "Synthetic practice",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Preview the results</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/01-see-the-result.html#keep-untested-proteins-visible",
+    "href": "examples/synthetic/01-see-the-result.html#keep-untested-proteins-visible",
+    "title": "Preview the results",
+    "section": "Keep untested proteins visible",
+    "text": "Keep untested proteins visible\n\n\n\nKeep untested proteins visible. The testing family contains all valid tests, not just the displayed top proteins. A nonuniform p-value histogram can reflect true effects, artifacts or violated assumptions.",
+    "crumbs": [
+      "Synthetic practice",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Preview the results</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/01-see-the-result.html#test-sensitivity-to-preprocessing",
+    "href": "examples/synthetic/01-see-the-result.html#test-sensitivity-to-preprocessing",
+    "title": "Preview the results",
+    "section": "Test sensitivity to preprocessing",
+    "text": "Test sensitivity to preprocessing\n\n\n\nTest sensitivity to preprocessing. The axes and bars name the two methods, and numbers above the bars give the highlighted protein-group counts. Only additional median normalization changes. This is a robustness check, not a way to choose whichever analysis produces more discoveries.",
+    "crumbs": [
+      "Synthetic practice",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Preview the results</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/01-see-the-result.html#explain-the-sensitivity-result",
+    "href": "examples/synthetic/01-see-the-result.html#explain-the-sensitivity-result",
+    "title": "Preview the results",
+    "section": "Explain the sensitivity result",
+    "text": "Explain the sensitivity result\nMedian alignment (the primary method) highlights 178 groups; no additional normalization highlights 175, with 174 in common. Do not hide this variation or select the method after seeing these counts.\nYour task: choose one quality plot, one result plot and one limitation to explain in your report.",
+    "crumbs": [
+      "Synthetic practice",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Preview the results</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/02-meet-the-data.html",
+    "href": "examples/synthetic/02-meet-the-data.html",
+    "title": "Meet the inputs",
+    "section": "",
+    "text": "Know where the measurements came from\nRecreate the deterministic inputs with python scripts/python/prepare_synthetic.py. The seed is 2711. The simulation includes sample shifts, protein-specific variability, abundance-related missingness and deliberately sparse proteins. The fixed verification protein has a nominal simulated effect of 1.55 log2 units before estimated normalization.",
+    "crumbs": [
+      "Synthetic practice",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Meet the inputs</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/02-meet-the-data.html#open-these-files",
+    "href": "examples/synthetic/02-meet-the-data.html#open-these-files",
+    "title": "Meet the inputs",
+    "section": "Open these files",
+    "text": "Open these files\n\n\n\n\n\n\n\nFile in data/synthetic/\nWhat to inspect\n\n\n\n\nprotein-abundance.tsv\nFirst column protein_id; sample columns are linear intensities; missing measurements are NA\n\n\nsample-metadata.tsv\nSample IDs, groups and replicate labels\n\n\nprotein-annotation.tsv\nStable protein IDs and display labels\n\n\nstudy-metadata.json\nScale, zero policy, normalization, contrast and coverage threshold\n\n\n\nSynthetic protein IDs are fictional and have no UniProt or pathway meaning.",
+    "crumbs": [
+      "Synthetic practice",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Meet the inputs</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/02-meet-the-data.html#follow-one-measurement",
+    "href": "examples/synthetic/02-meet-the-data.html#follow-one-measurement",
+    "title": "Meet the inputs",
+    "section": "Follow one measurement",
+    "text": "Follow one measurement\nFind SYN00001 in the abundance table. Match each column to its metadata row. Check the input is linear, so the workflow applies log2 once. A twofold ratio becomes a one-unit log2 difference. Do not compare absolute LFQ intensities between different proteins as if they were calibrated molecule counts.",
+    "crumbs": [
+      "Synthetic practice",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Meet the inputs</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/02-meet-the-data.html#why-missingness-matters",
+    "href": "examples/synthetic/02-meet-the-data.html#why-missingness-matters",
+    "title": "Meet the inputs",
+    "section": "Why missingness matters",
+    "text": "Why missingness matters\nThis table has 8.27% missing measurements. The workflow uses observed values and requires enough observations in both groups. A protein absent from one entire group may be biologically interesting, but it does not receive an ordinary Welch test here. Missingness can bias observed means; avoiding imputation does not eliminate that bias.\nYour task: record the measurement scale, missing-value representation and meaning of the protein identifier before running any command.\n\nAI-assisted input inspection\nAfter tracing one protein and sample yourself, provide a small excerpt from data/synthetic/protein-abundance.tsv, sample-metadata.tsv, study-metadata.json and any source notes. Ask: “For fictional two-group protein intensities and known simulation truth, identify measurement scale, protein-group ID, contrast and replicate unit, missing-value and zero policies, and prior normalization only where documented. What cannot be established about biological independence or upstream protein identification? Name the source behind each answer; do not turn a group ID into a unique gene.” Check against the original records.",
+    "crumbs": [
+      "Synthetic practice",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Meet the inputs</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/03-check-the-inputs.html",
+    "href": "examples/synthetic/03-check-the-inputs.html",
+    "title": "Check the inputs",
+    "section": "",
+    "text": "Review the scientific checks\nRun from the main project folder:\nExpected: 1,200 protein groups and 16 samples. The command saves checks/input-checks.json and fails on inconsistent identifiers, duplicate samples, invalid intensities, undeclared scales or an unsupported design.\nThe synthetic metadata has unique simulated biological replicate IDs. Its deliberate sparse proteins should remain in the audit, not be silently deleted.",
+    "crumbs": [
+      "Synthetic practice",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Check the inputs</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/03-check-the-inputs.html#review-the-scientific-checks",
+    "href": "examples/synthetic/03-check-the-inputs.html#review-the-scientific-checks",
+    "title": "Check the inputs",
+    "section": "",
+    "text": "Match every sample ID exactly. Do not use spreadsheet row order to infer correspondence.\nConfirm the two groups and the numerator/denominator in study-metadata.json.\nInspect missingness and coverage. The primary analysis needs at least 3 observed values in each group.\nConfirm that technical injections have not been counted as independent biological samples.\nCheck the source’s contaminant, reverse/decoy and site-only exclusions before importing an unfiltered proteinGroups table.\nConfirm that group is not confounded with batch. This engine refuses declared multiple batches, repeated subjects and paired designs instead of silently ignoring them.",
+    "crumbs": [
+      "Synthetic practice",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Check the inputs</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/03-check-the-inputs.html#make-a-proceedstop-decision",
+    "href": "examples/synthetic/03-check-the-inputs.html#make-a-proceedstop-decision",
+    "title": "Check the inputs",
+    "section": "Make a proceed/stop decision",
+    "text": "Make a proceed/stop decision\nInput checks establish a consistent table, not a valid biological design. If the model assumptions are not defensible, stop inferential interpretation and resolve the design before using p-values. You can still inspect coverage and observed abundances descriptively.\nYour task: save the check output and write one sentence explaining why the analysis can proceed and what remains uncertain.",
+    "crumbs": [
+      "Synthetic practice",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Check the inputs</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/04-run-the-analysis.html",
+    "href": "examples/synthetic/04-run-the-analysis.html",
+    "title": "Run the analysis",
+    "section": "",
+    "text": "Understand the primary decisions\nThe script writes named tables and PNG figures into the selected output directory. It does not require a network connection when analyzing the bundled inputs.\nMedian alignment: calculate each sample median among coverage-eligible proteins, subtract its difference from the median of sample medians, and retain log2 units. This assumes most eligible proteins do not share a large directional change. The alternative run omits additional normalization.\nObserved-value comparison: for each protein, calculate the numerator and denominator means, their difference, sample variances, Welch standard error, degrees of freedom and two-sided p-value. Proteins with insufficient observations or zero/invalid variance remain in the table with an explicit status.\nTesting family: BH correction includes all 1,169 valid tests. A separate effect-size rule highlights |log2 difference| ≥ 1; this is an estimated-effect filter, not a formal test that the true effect exceeds one.\nNo imputation: absent measurements are not replaced for inference or visualization. PCA, correlations and the variable-protein heatmap instead use complete variable proteins; report that selection because it favors consistently observed proteins.",
+    "crumbs": [
+      "Synthetic practice",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Run the analysis</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/04-run-the-analysis.html#expected-summary",
+    "href": "examples/synthetic/04-run-the-analysis.html#expected-summary",
+    "title": "Run the analysis",
+    "section": "Expected summary",
+    "text": "Expected summary\n\n\n\nQuantity\nExpected value\n\n\n\n\nInput protein groups\n1,200\n\n\nTested groups\n1,169\n\n\nUntested groups\n31\n\n\nAdjusted p ≤ 0.05\n196\n\n\nAlso meeting effect cutoff\n178\n\n\n\nThese counts measure recovery in a simulation and do not guarantee real-study performance.",
+    "crumbs": [
+      "Synthetic practice",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Run the analysis</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/04-run-the-analysis.html#recreate-inputs-only-when-needed",
+    "href": "examples/synthetic/04-run-the-analysis.html#recreate-inputs-only-when-needed",
+    "title": "Run the analysis",
+    "section": "Recreate inputs only when needed",
+    "text": "Recreate inputs only when needed\npython scripts/python/prepare_synthetic.py\nAfter changing inputs, rerun input checks, analysis and verification. Re-render Quarto to refresh the published figures.\n\nAI-assisted method check\nAfter the completed run, supply results/synthetic/tables/parameters.json, analysis-summary.json, run-record.json, coverage counts and the normalization-sensitivity table. Ask: “For fictional two-group protein intensities and known simulation truth, identify the declared scale, primary versus alternative normalization, minimum observed samples per group, Welch test, BH testing family and separate effect-size display rule. Which proteins are untested and why? Distinguish complete-case PCA from the observed-value tests. Name versions and settings only when recorded.” Confirm against scripts/python/run_workflow.py and saved tables.",
+    "crumbs": [
+      "Synthetic practice",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Run the analysis</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/05-verify-and-explain.html",
+    "href": "examples/synthetic/05-verify-and-explain.html",
+    "title": "Verify and explain",
+    "section": "",
+    "text": "Recalculate one protein\nThe verifier independently reads the raw input TSV, reconstructs normalization offsets, recalculates all finite tests for the BH denominator, and compares the selected protein with the saved output. It does not import the workflow’s calculation functions. It first checks that input checksums still match the run record.\nExpected: PASS followed by these approximate values:",
+    "crumbs": [
+      "Synthetic practice",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Verify and explain</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/05-verify-and-explain.html#recalculate-one-protein",
+    "href": "examples/synthetic/05-verify-and-explain.html#recalculate-one-protein",
+    "title": "Verify and explain",
+    "section": "",
+    "text": "python scripts/python/verify_protein.py data/synthetic results/synthetic SYN00001\n\n\n\n\n\nQuantity\nSYN00001\n\n\n\n\nNumerator observations\n8\n\n\nDenominator observations\n8\n\n\nLog2 fold change\n1.481801905\n\n\nStandard error\n0.108854369\n\n\nWelch degrees of freedom\n13.577506203\n\n\nTwo-sided p-value\n2.67112705e-09\n\n\nBH-adjusted p-value\n1.73474862e-07\n\n\nNominal 95% interval\n1.247649 to 1.715955",
+    "crumbs": [
+      "Synthetic practice",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Verify and explain</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/05-verify-and-explain.html#explain-the-calculation",
+    "href": "examples/synthetic/05-verify-and-explain.html#explain-the-calculation",
+    "title": "Verify and explain",
+    "section": "Explain the calculation",
+    "text": "Explain the calculation\nFor observed numerator values A and denominator values B, the log2 difference is mean(A) − mean(B). The standard error is the square root of s²(A)/n(A) + s²(B)/n(B). Welch’s degrees of freedom account for unequal estimated variances. The saved interval uses a t-distribution critical value, not a fixed 1.96 multiplier.\nThe adjusted p-value uses the whole tested family; you cannot recover it by correcting only the top ten displayed proteins. The confidence interval is nominal and is not adjusted for selection.",
+    "crumbs": [
+      "Synthetic practice",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Verify and explain</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/05-verify-and-explain.html#write-an-explanation-supported-by-the-data",
+    "href": "examples/synthetic/05-verify-and-explain.html#write-an-explanation-supported-by-the-data",
+    "title": "Verify and explain",
+    "section": "Write an explanation supported by the data",
+    "text": "Write an explanation supported by the data\n“The synthetic comparison tested 1,169 fictional proteins. 178 met both the adjusted p-value and effect-size display rules. SYN00001 had an estimated Treatment–Control difference of 1.48 log2 units. This verifies calculations within a simulation rather than establishing a biological finding.”",
+    "crumbs": [
+      "Synthetic practice",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Verify and explain</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/05-verify-and-explain.html#challenge-your-conclusion",
+    "href": "examples/synthetic/05-verify-and-explain.html#challenge-your-conclusion",
+    "title": "Verify and explain",
+    "section": "Challenge your conclusion",
+    "text": "Challenge your conclusion\nCompare primary and alternative normalization. Inspect individual points and missingness. A PASS validates agreement between calculations; it cannot resolve sample dependence, nonrandom missingness or upstream protein-identification errors.\n\nAI prompt: Critique this paragraph using the result table and study metadata. Identify unsupported claims and explain which limitation could change the interpretation.\n\n\nAI-assisted evidence review\nFirst run the independent verifier and draft your own result sentence. Provide the exact protein row from results/synthetic/tables/differential-abundance.tsv, relevant observed and normalized values, sample metadata, normalization-sensitivity.tsv, run-record.json and verifier output. Ask: “For fictional two-group protein intensities and known simulation truth, separate measured observations, estimated log2 difference, Welch uncertainty and BH-adjusted evidence from biological interpretation. Identify the supporting file and contrast for every number. What independent calculation could be repeated, and what does a PASS not validate? Flag unjustified interaction, whole-cell abundance, biomarker or independence claims.” Recheck each suggestion in the source and results.",
+    "crumbs": [
+      "Synthetic practice",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Verify and explain</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/06-export-the-report.html",
+    "href": "examples/synthetic/06-export-the-report.html",
+    "title": "Write the report",
+    "section": "",
+    "text": "Complete the interpretation\nOpen reports/synthetic-report.html in a browser. The file embeds its PNG figures, so it can be shared without a separate image folder. Learner reports remain ignored by Git. The script builds from saved results; rerun analysis and verification first if the inputs changed.\nUse templates/proteomics-report.qmd for an editable narrative. Explain:\nInclude the known simulation structure and keep fictional protein labels explicit. Compare discoveries with the separate truth table if you want to evaluate recovery; do not use truth to select the inferential model after seeing results.",
+    "crumbs": [
+      "Synthetic practice",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Write the report</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/06-export-the-report.html#complete-the-interpretation",
+    "href": "examples/synthetic/06-export-the-report.html#complete-the-interpretation",
+    "title": "Write the report",
+    "section": "",
+    "text": "the question and the experimental unit;\nthe input source, protein-group identifiers and abundance scale;\nthe missingness and coverage exclusions;\nthe rationale for the primary normalization and the alternative result;\neffect estimates, uncertainty, testing family and adjusted p-values;\nthe independent verification and the conclusions it cannot validate.\n\n\n\n\n\n\n\n\nAI-assisted report review\n\n\n\nWrite your own draft first. Share a brief excerpt and only the relevant permitted evidence.\nStrengthen the technical depth of this proteomics report section without expanding its scope. Before rewriting it:\n1. Identify what an experienced proteomics analyst would check or explain that is missing.\n2. Name the protein-abundance input, sample and study metadata, provenance, saved outputs and methods documentation needed for each claim.\n3. Name the methods and software actually used, including scale, missingness, coverage, primary/alternative normalization, Welch test, BH family, contrast, versions and parameters where recorded.\n4. Suggest independent checks for the effect, uncertainty and adjustment, and state what those checks cannot validate.\n\nRevise only claims supported by the supplied materials. Separate observed measurements, fitted results and biological interpretation. State limitations and flag missing evidence instead of inventing values or adding analyses. Do not infer direct binding or independent biological replicates from these tables alone.\n\nSection to revise: [paste your draft excerpt]\nStudy question and data: [paste contrast, experimental unit and abundance scale]\nAvailable evidence: [paste de-identified rows, run record, verifier and source notes]\nFor this example, check data/synthetic/, results/synthetic/tables/ and the verifier output yourself. Record the AI assistance, changes you accepted and checks you performed in your editable report.",
+    "crumbs": [
+      "Synthetic practice",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Write the report</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/06-export-the-report.html#final-learner-check",
+    "href": "examples/synthetic/06-export-the-report.html#final-learner-check",
+    "title": "Write the report",
+    "section": "Final learner check",
+    "text": "Final learner check\nCan another reader identify the input files, rerun your commands, reproduce a checked protein and understand why the conclusion is limited? If yes, you have an explainable analysis rather than a list of plots.",
+    "crumbs": [
+      "Synthetic practice",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Write the report</span>"
+    ]
+  },
+  {
+    "objectID": "examples/real-study/00-start-here.html",
+    "href": "examples/real-study/00-start-here.html",
+    "title": "Define the question",
+    "section": "",
+    "text": "Start with the scientific comparison\nUbiquitin enrichment\nWhich protein groups have higher observed LFQ enrichment with the Ubi4 bait than with the control pull-down?\nThis is a real affinity-enrichment experiment from the DEP UbiLength example (Zhang et al. 2017; Dijkstra, Smits, and Huber 2026). We select Ctrl and Ubi4, each with three experimental replicate labels. Their biological independence is not established by the supplied design table. Treat tests as exploratory, conditional on independent measurements, and do not generalize the precision to independent cell cultures or people.",
+    "crumbs": [
+      "Published study: ubiquitin enrichment",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Define the question</span>"
+    ]
+  },
+  {
+    "objectID": "examples/real-study/00-start-here.html#start-with-the-scientific-comparison",
+    "href": "examples/real-study/00-start-here.html#start-with-the-scientific-comparison",
+    "title": "Define the question",
+    "section": "",
+    "text": "Decision\nThis example\n\n\n\n\nInput\n2,907 protein groups × 6 samples\n\n\nComparison\nUbi4 minus Ctrl on the log2 scale\n\n\nPrimary normalization\nnone\n\n\nTest\nTwo-sided Welch test on observed log2 measurements\n\n\nMultiple testing\nBH across 1,356 valid protein tests\n\n\nHighlight rule\nAdjusted p ≤ 0.05 and absolute log2 fold change ≥ 1",
+    "crumbs": [
+      "Published study: ubiquitin enrichment",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Define the question</span>"
+    ]
+  },
+  {
+    "objectID": "examples/real-study/00-start-here.html#decide-what-the-answer-means",
+    "href": "examples/real-study/00-start-here.html#decide-what-the-answer-means",
+    "title": "Define the question",
+    "section": "Decide what the answer means",
+    "text": "Decide what the answer means\nAffinity purification can enrich proteins through direct binding, complex membership or nonspecific association. These measurements do not establish a direct interaction, a whole-cell expression change or causation. This reanalysis uses a simpler observed-value method than the DEP vignette, so its counts are not expected to reproduce DEP/limma results.",
+    "crumbs": [
+      "Published study: ubiquitin enrichment",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Define the question</span>"
+    ]
+  },
+  {
+    "objectID": "examples/real-study/00-start-here.html#your-task",
+    "href": "examples/real-study/00-start-here.html#your-task",
+    "title": "Define the question",
+    "section": "Your task",
+    "text": "Your task\nWrite the question in one sentence and state what constitutes a replicate. Name one conclusion the design can support and one that would require additional experiments.\n\nAI prompt: Review this comparison for ambiguities in the experimental unit and outcome. Do not invent sample provenance or infer biology from protein names.\n\nContinue: Preview the results.\n\n\n\n\nDijkstra, Jelmer, Arne Smits, and Wolfgang Huber. 2026. DEP: Differential Enrichment Analysis of Proteomics Data. https://doi.org/10.18129/B9.bioc.DEP.\n\n\nZhang, Xiaofei, Arne H. Smits, Gabrielle B. A. van Tilburg, Pascal W. T. C. Jansen, Matthew M. Makowski, Huib Ovaa, and Michiel Vermeulen. 2017. “An Interaction Landscape of Ubiquitin Signaling.” Molecular Cell 65 (5): 941–955.e8. https://doi.org/10.1016/j.molcel.2017.01.004.",
+    "crumbs": [
+      "Published study: ubiquitin enrichment",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Define the question</span>"
+    ]
+  },
+  {
+    "objectID": "examples/real-study/01-see-the-result.html",
+    "href": "examples/real-study/01-see-the-result.html",
+    "title": "Preview the results",
+    "section": "",
+    "text": "Start with the samples\nUbiquitin enrichment\nThe bundled outputs use 1,356 tested protein groups out of 2,907 inputs. 8 meet adjusted p ≤ 0.05; 4 also meet the effect-size cutoff (4 higher, 0 lower). These are protein-group counts, not gene or pathway counts.\nPC1 explains 61.4% of variance among the 1,197 complete variable protein groups used for PCA. That subset differs from the testing family.",
+    "crumbs": [
+      "Published study: ubiquitin enrichment",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Preview the results</span>"
+    ]
+  },
+  {
+    "objectID": "examples/real-study/01-see-the-result.html#start-with-the-samples",
+    "href": "examples/real-study/01-see-the-result.html#start-with-the-samples",
+    "title": "Preview the results",
+    "section": "",
+    "text": "Start with the samples. Counts refer to observed, unflagged protein groups. Large differences deserve investigation before interpretation; no sample is removed automatically.",
+    "crumbs": [
+      "Published study: ubiquitin enrichment",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Preview the results</span>"
+    ]
+  },
+  {
+    "objectID": "examples/real-study/01-see-the-result.html#read-the-missingness-pattern",
+    "href": "examples/real-study/01-see-the-result.html#read-the-missingness-pattern",
+    "title": "Preview the results",
+    "section": "Read the missingness pattern",
+    "text": "Read the missingness pattern\n\n\n\nRead the missingness pattern. Teal cells in the matrix are missing, and pale grey cells are observed. A separate colour strip identifies sample groups using the legend. Rows are ordered by missing fraction, not biological clustering; the overview may compress individual rows.",
+    "crumbs": [
+      "Published study: ubiquitin enrichment",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Preview the results</span>"
+    ]
+  },
+  {
+    "objectID": "examples/real-study/01-see-the-result.html#check-the-normalization-assumption",
+    "href": "examples/real-study/01-see-the-result.html#check-the-normalization-assumption",
+    "title": "Preview the results",
+    "section": "Check the normalization assumption",
+    "text": "Check the normalization assumption\n\n\n\nCheck the normalization assumption. Both panels intentionally show the same observed log2 LFQ values: the primary analysis applies no additional normalization to the source LFQ table. This is a documented choice, not a failed normalization step. The separate sensitivity plot compares it with additional median alignment.",
+    "crumbs": [
+      "Published study: ubiquitin enrichment",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Preview the results</span>"
+    ]
+  },
+  {
+    "objectID": "examples/real-study/01-see-the-result.html#connect-missingness-with-abundance",
+    "href": "examples/real-study/01-see-the-result.html#connect-missingness-with-abundance",
+    "title": "Preview the results",
+    "section": "Connect missingness with abundance",
+    "text": "Connect missingness with abundance\n\n\n\nConnect missingness with abundance. The horizontal axis averages observed values only. It cannot tell you what missing intensities would have been, or prove a single missingness mechanism.",
+    "crumbs": [
+      "Published study: ubiquitin enrichment",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Preview the results</span>"
+    ]
+  },
+  {
+    "objectID": "examples/real-study/01-see-the-result.html#explore-sample-structure",
+    "href": "examples/real-study/01-see-the-result.html#explore-sample-structure",
+    "title": "Preview the results",
+    "section": "Explore sample structure",
+    "text": "Explore sample structure\n\n\n\nExplore sample structure. PCA uses complete variable proteins, with protein-wise centering and no variance scaling. It omits proteins with any missing value and is not a significance test.\n\n\nThe Ubi4 replicates spread more along PC2 than the control replicates in this view. Review their coverage and experimental records before attributing that variation to biology or measurement quality. PCA alone does not justify removing a sample.",
+    "crumbs": [
+      "Published study: ubiquitin enrichment",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Preview the results</span>"
+    ]
+  },
+  {
+    "objectID": "examples/real-study/01-see-the-result.html#check-sample-similarity",
+    "href": "examples/real-study/01-see-the-result.html#check-sample-similarity",
+    "title": "Preview the results",
+    "section": "Check sample similarity",
+    "text": "Check sample similarity\n\n\n\nCheck sample similarity. Pearson correlations use the same complete variable proteins. The colour strip marks sample groups. Broad abundance differences can produce high correlations even when biologically important effects remain; the colour scale spans 0–1 in these examples.",
+    "crumbs": [
+      "Published study: ubiquitin enrichment",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Preview the results</span>"
+    ]
+  },
+  {
+    "objectID": "examples/real-study/01-see-the-result.html#compare-effect-size-and-evidence",
+    "href": "examples/real-study/01-see-the-result.html#compare-effect-size-and-evidence",
+    "title": "Preview the results",
+    "section": "Compare effect size and evidence",
+    "text": "Compare effect size and evidence\n\n\n\nCompare effect size and evidence. The y-axis uses BH-adjusted p-values. Teal and coral points meet both adjusted p ≤ 0.05 and |log2 fold change| ≥ 1. Grey points include proteins failing either cutoff.",
+    "crumbs": [
+      "Published study: ubiquitin enrichment",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Preview the results</span>"
+    ]
+  },
+  {
+    "objectID": "examples/real-study/01-see-the-result.html#inspect-abundance-dependent-change",
+    "href": "examples/real-study/01-see-the-result.html#inspect-abundance-dependent-change",
+    "title": "Preview the results",
+    "section": "Inspect abundance-dependent change",
+    "text": "Inspect abundance-dependent change\n\n\n\nInspect abundance-dependent change. The mean is based on observed normalized values. The legend distinguishes higher and lower proteins meeting both cutoffs from other shown proteins. Dashed lines mark the estimated effect cutoff; low-intensity and incomplete proteins can have less stable effects.",
+    "crumbs": [
+      "Published study: ubiquitin enrichment",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Preview the results</span>"
+    ]
+  },
+  {
+    "objectID": "examples/real-study/01-see-the-result.html#inspect-coordinated-patterns",
+    "href": "examples/real-study/01-see-the-result.html#inspect-coordinated-patterns",
+    "title": "Preview the results",
+    "section": "Inspect coordinated patterns",
+    "text": "Inspect coordinated patterns\n\n\n\nInspect coordinated patterns. The 25 most variable complete proteins are selected without p-values. The top colour strip marks sample groups; rows remain ordered by variance, without clustering. Row z-scores show relative within-protein patterns, not cross-protein absolute abundance.",
+    "crumbs": [
+      "Published study: ubiquitin enrichment",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Preview the results</span>"
+    ]
+  },
+  {
+    "objectID": "examples/real-study/01-see-the-result.html#show-effect-uncertainty",
+    "href": "examples/real-study/01-see-the-result.html#show-effect-uncertainty",
+    "title": "Preview the results",
+    "section": "Show effect uncertainty",
+    "text": "Show effect uncertainty\n\n\n\nShow effect uncertainty. The ten smallest adjusted p-values determine display order. Intervals are nominal 95% Welch intervals; they are not corrected for selecting these proteins.",
+    "crumbs": [
+      "Published study: ubiquitin enrichment",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Preview the results</span>"
+    ]
+  },
+  {
+    "objectID": "examples/real-study/01-see-the-result.html#return-to-the-observed-replicates",
+    "href": "examples/real-study/01-see-the-result.html#return-to-the-observed-replicates",
+    "title": "Preview the results",
+    "section": "Return to the observed replicates",
+    "text": "Return to the observed replicates\n\n\n\nReturn to the observed replicates. The four leading proteins are shown with individual observed values and group means. Missing measurements have not been replaced.",
+    "crumbs": [
+      "Published study: ubiquitin enrichment",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Preview the results</span>"
+    ]
+  },
+  {
+    "objectID": "examples/real-study/01-see-the-result.html#inspect-the-meanvariance-relationship",
+    "href": "examples/real-study/01-see-the-result.html#inspect-the-meanvariance-relationship",
+    "title": "Preview the results",
+    "section": "Inspect the mean–variance relationship",
+    "text": "Inspect the mean–variance relationship\n\n\n\nInspect the mean–variance relationship. Across-sample standard deviation includes group effects as well as measurement noise. It is not an estimate of within-group technical error.",
+    "crumbs": [
+      "Published study: ubiquitin enrichment",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Preview the results</span>"
+    ]
+  },
+  {
+    "objectID": "examples/real-study/01-see-the-result.html#keep-untested-proteins-visible",
+    "href": "examples/real-study/01-see-the-result.html#keep-untested-proteins-visible",
+    "title": "Preview the results",
+    "section": "Keep untested proteins visible",
+    "text": "Keep untested proteins visible\nMore than half the input groups are untested: 1,551 of 2,907, compared with 1,356 tested. This is a major limitation of the observed-value comparison. The coverage rule requires at least two observations in each group; a protein absent from one entire group cannot receive a Welch test here.\n\n\n\nKeep untested proteins visible. The testing family contains all valid tests, not just the displayed top proteins. A nonuniform p-value histogram can reflect true effects, artifacts or violated assumptions.",
+    "crumbs": [
+      "Published study: ubiquitin enrichment",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Preview the results</span>"
+    ]
+  },
+  {
+    "objectID": "examples/real-study/01-see-the-result.html#test-sensitivity-to-preprocessing",
+    "href": "examples/real-study/01-see-the-result.html#test-sensitivity-to-preprocessing",
+    "title": "Preview the results",
+    "section": "Test sensitivity to preprocessing",
+    "text": "Test sensitivity to preprocessing\n\n\n\nTest sensitivity to preprocessing. The axes and bars name the two methods, and numbers above the bars give the highlighted protein-group counts. Only additional median normalization changes. This is a robustness check, not a way to choose whichever analysis produces more discoveries.",
+    "crumbs": [
+      "Published study: ubiquitin enrichment",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Preview the results</span>"
+    ]
+  },
+  {
+    "objectID": "examples/real-study/01-see-the-result.html#explain-the-sensitivity-result",
+    "href": "examples/real-study/01-see-the-result.html#explain-the-sensitivity-result",
+    "title": "Preview the results",
+    "section": "Explain the sensitivity result",
+    "text": "Explain the sensitivity result\nNo additional normalization (the primary method) highlights 4 groups; additional median alignment highlights 5, with 3 in common. Do not hide this variation or select the method after seeing these counts.\nYour task: choose one quality plot, one result plot and one limitation to explain in your report.",
+    "crumbs": [
+      "Published study: ubiquitin enrichment",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Preview the results</span>"
+    ]
+  },
+  {
+    "objectID": "examples/real-study/02-meet-the-data.html",
+    "href": "examples/real-study/02-meet-the-data.html",
+    "title": "Meet the inputs",
+    "section": "",
+    "text": "Know where the measurements came from\nThe original study is Zhang et al. (2017), DOI 10.1016/j.molcel.2017.01.004, accession PXD004185. The guide reads the DEP UbiLength and UbiLength_ExpDesign objects from commit 5e854380f98ce97dbc8cc7c860b44f2d9c2fa642. This snapshot contains 3,006 rows and 12 LFQ sample columns across Ctrl, Ubi1, Ubi4 and Ubi6. We select only Ctrl and Ubi4, remove 99 rows flagged as reverse, contaminant or site-only, and retain 2,907 groups. The source audit records all exclusions. Source LFQ zeros become explicit missing values; no zeros are used as measured abundance.",
+    "crumbs": [
+      "Published study: ubiquitin enrichment",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Meet the inputs</span>"
+    ]
+  },
+  {
+    "objectID": "examples/real-study/02-meet-the-data.html#open-these-files",
+    "href": "examples/real-study/02-meet-the-data.html#open-these-files",
+    "title": "Meet the inputs",
+    "section": "Open these files",
+    "text": "Open these files\n\n\n\n\n\n\n\nFile in data/ubiquitin/\nWhat to inspect\n\n\n\n\nprotein-abundance.tsv\nFirst column protein_id; sample columns are linear intensities; missing measurements are NA\n\n\nsample-metadata.tsv\nSample IDs, groups and replicate labels\n\n\nprotein-annotation.tsv\nStable protein IDs and display labels\n\n\nstudy-metadata.json\nScale, zero policy, normalization, contrast and coverage threshold\n\n\n\nThe IDs UBI00001, UBI00002 and so on are stable source-row identifiers. They are not UniProt accessions. Annotation retains the complete source protein-group accession string, source row and gene label. Multiple accessions and gene names can belong to one group; no group is collapsed to a single gene.",
+    "crumbs": [
+      "Published study: ubiquitin enrichment",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Meet the inputs</span>"
+    ]
+  },
+  {
+    "objectID": "examples/real-study/02-meet-the-data.html#follow-one-measurement",
+    "href": "examples/real-study/02-meet-the-data.html#follow-one-measurement",
+    "title": "Meet the inputs",
+    "section": "Follow one measurement",
+    "text": "Follow one measurement\nFind UBI01843 in the abundance table. Match each column to its metadata row. Check the input is linear, so the workflow applies log2 once. A twofold ratio becomes a one-unit log2 difference. Do not compare absolute LFQ intensities between different proteins as if they were calibrated molecule counts.",
+    "crumbs": [
+      "Published study: ubiquitin enrichment",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Meet the inputs</span>"
+    ]
+  },
+  {
+    "objectID": "examples/real-study/02-meet-the-data.html#why-missingness-matters",
+    "href": "examples/real-study/02-meet-the-data.html#why-missingness-matters",
+    "title": "Meet the inputs",
+    "section": "Why missingness matters",
+    "text": "Why missingness matters\nThis table has 42.82% missing measurements. The workflow uses observed values and requires enough observations in both groups. A protein absent from one entire group may be biologically interesting, but it does not receive an ordinary Welch test here. Missingness can bias observed means; avoiding imputation does not eliminate that bias.\nYour task: record the measurement scale, missing-value representation and meaning of the protein identifier before running any command.\n\nAI-assisted input inspection\nAfter tracing one protein and sample yourself, provide a small excerpt from data/ubiquitin/protein-abundance.tsv, sample-metadata.tsv, study-metadata.json and any source notes. Ask: “For the exploratory Ctrl versus Ubi4 affinity-enrichment subset, identify measurement scale, protein-group ID, contrast and replicate unit, missing-value and zero policies, and prior normalization only where documented. What cannot be established about biological independence or upstream protein identification? Name the source behind each answer; do not turn a group ID into a unique gene.” Check against the original records.",
+    "crumbs": [
+      "Published study: ubiquitin enrichment",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Meet the inputs</span>"
+    ]
+  },
+  {
+    "objectID": "examples/real-study/03-check-the-inputs.html",
+    "href": "examples/real-study/03-check-the-inputs.html",
+    "title": "Check the inputs",
+    "section": "",
+    "text": "Review the scientific checks\nRun from the main project folder:\nExpected: 2,907 protein groups and 6 samples. The command saves checks/input-checks.json and fails on inconsistent identifiers, duplicate samples, invalid intensities, undeclared scales or an unsupported design.\nReplicate numbers in the source design are experiment labels, not subject IDs. The supplied metadata does not establish pairing or biological independence. Do not invent pairing by matching the suffixes _1, _2 and _3. Retain the exploratory qualification in every interpretation.",
+    "crumbs": [
+      "Published study: ubiquitin enrichment",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Check the inputs</span>"
+    ]
+  },
+  {
+    "objectID": "examples/real-study/03-check-the-inputs.html#review-the-scientific-checks",
+    "href": "examples/real-study/03-check-the-inputs.html#review-the-scientific-checks",
+    "title": "Check the inputs",
+    "section": "",
+    "text": "Match every sample ID exactly. Do not use spreadsheet row order to infer correspondence.\nConfirm the two groups and the numerator/denominator in study-metadata.json.\nInspect missingness and coverage. The primary analysis needs at least 2 observed values in each group.\nConfirm that technical injections have not been counted as independent biological samples.\nCheck the source’s contaminant, reverse/decoy and site-only exclusions before importing an unfiltered proteinGroups table.\nConfirm that group is not confounded with batch. This engine refuses declared multiple batches, repeated subjects and paired designs instead of silently ignoring them.",
+    "crumbs": [
+      "Published study: ubiquitin enrichment",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Check the inputs</span>"
+    ]
+  },
+  {
+    "objectID": "examples/real-study/03-check-the-inputs.html#make-a-proceedstop-decision",
+    "href": "examples/real-study/03-check-the-inputs.html#make-a-proceedstop-decision",
+    "title": "Check the inputs",
+    "section": "Make a proceed/stop decision",
+    "text": "Make a proceed/stop decision\nInput checks establish a consistent table, not a valid biological design. If the model assumptions are not defensible, stop inferential interpretation and resolve the design before using p-values. You can still inspect coverage and observed abundances descriptively.\nYour task: save the check output and write one sentence explaining why the analysis can proceed and what remains uncertain.",
+    "crumbs": [
+      "Published study: ubiquitin enrichment",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Check the inputs</span>"
+    ]
+  },
+  {
+    "objectID": "examples/real-study/04-run-the-analysis.html",
+    "href": "examples/real-study/04-run-the-analysis.html",
+    "title": "Run the analysis",
+    "section": "",
+    "text": "Understand the primary decisions\nThe script writes named tables and PNG figures into the selected output directory. It does not require a network connection when analyzing the bundled inputs.\nNo additional centering: the source contains MaxQuant LFQ-normalized intensities. The primary analysis logs those values without forcing pull-down distributions to agree. Affinity enrichment can legitimately shift a subset of proteins. The alternative run median-aligns coverage-eligible proteins to show the sensitivity of the result.\nObserved-value comparison: for each protein, calculate the numerator and denominator means, their difference, sample variances, Welch standard error, degrees of freedom and two-sided p-value. Proteins with insufficient observations or zero/invalid variance remain in the table with an explicit status.\nTesting family: BH correction includes all 1,356 valid tests. A separate effect-size rule highlights |log2 difference| ≥ 1; this is an estimated-effect filter, not a formal test that the true effect exceeds one.\nNo imputation: absent measurements are not replaced for inference or visualization. PCA, correlations and the variable-protein heatmap instead use complete variable proteins; report that selection because it favors consistently observed proteins.",
+    "crumbs": [
+      "Published study: ubiquitin enrichment",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Run the analysis</span>"
+    ]
+  },
+  {
+    "objectID": "examples/real-study/04-run-the-analysis.html#expected-summary",
+    "href": "examples/real-study/04-run-the-analysis.html#expected-summary",
+    "title": "Run the analysis",
+    "section": "Expected summary",
+    "text": "Expected summary\n\n\n\nQuantity\nExpected value\n\n\n\n\nInput protein groups\n2,907\n\n\nTested groups\n1,356\n\n\nUntested groups\n1,551\n\n\nAdjusted p ≤ 0.05\n8\n\n\nAlso meeting effect cutoff\n4\n\n\n\nThese exploratory counts are specific to this subset, method and missingness rule. They are not the original paper’s discovery count and do not reproduce DEP’s imputation, variance stabilization or empirical-Bayes analysis.",
+    "crumbs": [
+      "Published study: ubiquitin enrichment",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Run the analysis</span>"
+    ]
+  },
+  {
+    "objectID": "examples/real-study/04-run-the-analysis.html#recreate-inputs-only-when-needed",
+    "href": "examples/real-study/04-run-the-analysis.html#recreate-inputs-only-when-needed",
+    "title": "Run the analysis",
+    "section": "Recreate inputs only when needed",
+    "text": "Recreate inputs only when needed\npython scripts/python/prepare_real_study.py\nThis optional preparation command downloads pinned R data files and reads them with pyreadr. It validates source checksums before export. It needs internet access, but no R installation. Provenance is saved under data/provenance/ubiquitin/.\nAfter changing inputs, rerun input checks, analysis and verification. Re-render Quarto to refresh the published figures.\n\nAI-assisted method check\nAfter the completed run, supply results/ubiquitin/tables/parameters.json, analysis-summary.json, run-record.json, coverage counts and the normalization-sensitivity table. Ask: “For the exploratory Ctrl versus Ubi4 affinity-enrichment subset, identify the declared scale, primary versus alternative normalization, minimum observed samples per group, Welch test, BH testing family and separate effect-size display rule. Which proteins are untested and why? Distinguish complete-case PCA from the observed-value tests. Name versions and settings only when recorded.” Confirm against scripts/python/run_workflow.py and saved tables.",
+    "crumbs": [
+      "Published study: ubiquitin enrichment",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Run the analysis</span>"
+    ]
+  },
+  {
+    "objectID": "examples/real-study/05-verify-and-explain.html",
+    "href": "examples/real-study/05-verify-and-explain.html",
+    "title": "Verify and explain",
+    "section": "",
+    "text": "Recalculate one protein\nThe verifier independently reads the raw input TSV, reconstructs normalization offsets, recalculates all finite tests for the BH denominator, and compares the selected protein with the saved output. It does not import the workflow’s calculation functions. It first checks that input checksums still match the run record.\nExpected: PASS followed by these approximate values:",
+    "crumbs": [
+      "Published study: ubiquitin enrichment",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Verify and explain</span>"
+    ]
+  },
+  {
+    "objectID": "examples/real-study/05-verify-and-explain.html#recalculate-one-protein",
+    "href": "examples/real-study/05-verify-and-explain.html#recalculate-one-protein",
+    "title": "Verify and explain",
+    "section": "",
+    "text": "python scripts/python/verify_protein.py data/ubiquitin results/ubiquitin UBI01843\n\n\n\n\n\nQuantity\nUBI01843\n\n\n\n\nNumerator observations\n3\n\n\nDenominator observations\n3\n\n\nLog2 fold change\n4.440114002\n\n\nStandard error\n0.198563726\n\n\nWelch degrees of freedom\n3.940545008\n\n\nTwo-sided p-value\n2.67278221e-05\n\n\nBH-adjusted p-value\n0.0243578032\n\n\nNominal 95% interval\n3.885517 to 4.994711",
+    "crumbs": [
+      "Published study: ubiquitin enrichment",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Verify and explain</span>"
+    ]
+  },
+  {
+    "objectID": "examples/real-study/05-verify-and-explain.html#explain-the-calculation",
+    "href": "examples/real-study/05-verify-and-explain.html#explain-the-calculation",
+    "title": "Verify and explain",
+    "section": "Explain the calculation",
+    "text": "Explain the calculation\nFor observed numerator values A and denominator values B, the log2 difference is mean(A) − mean(B). The standard error is the square root of s²(A)/n(A) + s²(B)/n(B). Welch’s degrees of freedom account for unequal estimated variances. The saved interval uses a t-distribution critical value, not a fixed 1.96 multiplier.\nThe adjusted p-value uses the whole tested family; you cannot recover it by correcting only the top ten displayed proteins. The confidence interval is nominal and is not adjusted for selection.",
+    "crumbs": [
+      "Published study: ubiquitin enrichment",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Verify and explain</span>"
+    ]
+  },
+  {
+    "objectID": "examples/real-study/05-verify-and-explain.html#write-an-explanation-supported-by-the-data",
+    "href": "examples/real-study/05-verify-and-explain.html#write-an-explanation-supported-by-the-data",
+    "title": "Verify and explain",
+    "section": "Write an explanation supported by the data",
+    "text": "Write an explanation supported by the data\n“In this exploratory six-sample enrichment subset, 1,356 protein groups were tested using observed log2 LFQ measurements. UBI01843, annotated SQSTM1, had an estimated Ubi4–Ctrl difference of 4.44 log2 units (nominal 95% interval 3.89–4.99; BH-adjusted p 0.024). This is an enrichment association conditional on independent replicates, not evidence of increased whole-cell abundance or direct binding.”",
+    "crumbs": [
+      "Published study: ubiquitin enrichment",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Verify and explain</span>"
+    ]
+  },
+  {
+    "objectID": "examples/real-study/05-verify-and-explain.html#challenge-your-conclusion",
+    "href": "examples/real-study/05-verify-and-explain.html#challenge-your-conclusion",
+    "title": "Verify and explain",
+    "section": "Challenge your conclusion",
+    "text": "Challenge your conclusion\nCompare primary and alternative normalization. Inspect individual points and missingness. A PASS validates agreement between calculations; it cannot resolve sample dependence, nonrandom missingness or upstream protein-identification errors.\n\nAI prompt: Critique this paragraph using the result table and study metadata. Identify unsupported claims and explain which limitation could change the interpretation.\n\n\nAI-assisted evidence review\nFirst run the independent verifier and draft your own result sentence. Provide the exact protein row from results/ubiquitin/tables/differential-abundance.tsv, relevant observed and normalized values, sample metadata, normalization-sensitivity.tsv, run-record.json and verifier output. Ask: “For the exploratory Ctrl versus Ubi4 affinity-enrichment subset, separate measured observations, estimated log2 difference, Welch uncertainty and BH-adjusted evidence from biological interpretation. Identify the supporting file and contrast for every number. What independent calculation could be repeated, and what does a PASS not validate? Flag unjustified interaction, whole-cell abundance, biomarker or independence claims.” Recheck each suggestion in the source and results.",
+    "crumbs": [
+      "Published study: ubiquitin enrichment",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Verify and explain</span>"
+    ]
+  },
+  {
+    "objectID": "examples/real-study/06-export-the-report.html",
+    "href": "examples/real-study/06-export-the-report.html",
+    "title": "Write the report",
+    "section": "",
+    "text": "Complete the interpretation\nOpen reports/ubiquitin-report.html in a browser. The file embeds its PNG figures, so it can be shared without a separate image folder. Learner reports remain ignored by Git. The script builds from saved results; rerun analysis and verification first if the inputs changed.\nUse templates/proteomics-report.qmd for an editable narrative. Explain:\nCite Zhang et al. and DEP. State prominently that the experiment measures affinity enrichment and that biological independence is not established by the supplied design. Keep results exploratory and do not present the flagged protein groups as validated interactors.",
+    "crumbs": [
+      "Published study: ubiquitin enrichment",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Write the report</span>"
+    ]
+  },
+  {
+    "objectID": "examples/real-study/06-export-the-report.html#complete-the-interpretation",
+    "href": "examples/real-study/06-export-the-report.html#complete-the-interpretation",
+    "title": "Write the report",
+    "section": "",
+    "text": "the question and the experimental unit;\nthe input source, protein-group identifiers and abundance scale;\nthe missingness and coverage exclusions;\nthe rationale for the primary normalization and the alternative result;\neffect estimates, uncertainty, testing family and adjusted p-values;\nthe independent verification and the conclusions it cannot validate.\n\n\n\n\n\n\n\n\nAI-assisted report review\n\n\n\nWrite your own draft first. Share a brief excerpt and only the relevant permitted evidence.\nStrengthen the technical depth of this proteomics report section without expanding its scope. Before rewriting it:\n1. Identify what an experienced proteomics analyst would check or explain that is missing.\n2. Name the protein-abundance input, sample and study metadata, provenance, saved outputs and methods documentation needed for each claim.\n3. Name the methods and software actually used, including scale, missingness, coverage, primary/alternative normalization, Welch test, BH family, contrast, versions and parameters where recorded.\n4. Suggest independent checks for the effect, uncertainty and adjustment, and state what those checks cannot validate.\n\nRevise only claims supported by the supplied materials. Separate observed measurements, fitted results and biological interpretation. State limitations and flag missing evidence instead of inventing values or adding analyses. Do not infer direct binding or independent biological replicates from these tables alone.\n\nSection to revise: [paste your draft excerpt]\nStudy question and data: [paste contrast, experimental unit and abundance scale]\nAvailable evidence: [paste de-identified rows, run record, verifier and source notes]\nFor this example, check data/ubiquitin/, results/ubiquitin/tables/ and the verifier output yourself. Record the AI assistance, changes you accepted and checks you performed in your editable report.",
+    "crumbs": [
+      "Published study: ubiquitin enrichment",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Write the report</span>"
+    ]
+  },
+  {
+    "objectID": "examples/real-study/06-export-the-report.html#final-learner-check",
+    "href": "examples/real-study/06-export-the-report.html#final-learner-check",
+    "title": "Write the report",
+    "section": "Final learner check",
+    "text": "Final learner check\nCan another reader identify the input files, rerun your commands, reproduce a checked protein and understand why the conclusion is limited? If yes, you have an explainable analysis rather than a list of plots.",
+    "crumbs": [
+      "Published study: ubiquitin enrichment",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Write the report</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/00-start-here.html",
+    "href": "examples/my-study/00-start-here.html",
+    "title": "Define the question",
+    "section": "",
+    "text": "Is this workflow suitable?\nStart only after completing synthetic practice and the published example. Write the biological question, two groups and intended outcome before preparing a spreadsheet.\nUse it for a documented independent, unpaired two-group comparison of quantified protein abundance or enrichment. Biological replicates, rather than repeat injections, determine the sampling unit. Your input must already have undergone identification-quality and protein-inference review.\nUse a different reviewed model for paired samples, repeated subjects, multiple batches, additional covariates, TMT multiplexes or peptide-level hierarchical analysis. The supplied script deliberately refuses declared paired/repeated designs and multiple batches. Omitting those columns does not solve the scientific problem.\nDeliverable: a one-sentence question, contrast direction and a defensible definition of an independent sample.",
+    "crumbs": [
+      "Your own study",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Define the question</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/01-see-the-result.html",
+    "href": "examples/my-study/01-see-the-result.html",
+    "title": "Preview the results",
+    "section": "",
+    "text": "Use the synthetic preview to understand the output types. No results are precomputed for your study.\nBefore running, plan three kinds of evidence:\n\nQuality: sample coverage, missingness, distributions and sample structure.\nComparison: effect estimates, uncertainty, adjusted p-values and individual sample values.\nRobustness: a predeclared normalization sensitivity analysis and independent calculation check.\n\nPCA and correlation require complete variable proteins in this implementation. If very few remain, those views may be uninformative even if some proteins support a two-group comparison. Do not fill absent measurements simply to obtain a cleaner picture.\nDeliverable: identify which plots answer your question and which experimental limitations they cannot resolve.",
+    "crumbs": [
+      "Your own study",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Preview the results</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/02-meet-the-data.html",
+    "href": "examples/my-study/02-meet-the-data.html",
+    "title": "Meet the inputs",
+    "section": "",
+    "text": "Prepare these files in ignored data/my-study/:\nprotein-abundance.tsv\nsample-metadata.tsv\nprotein-annotation.tsv       (optional)\nstudy-metadata.json\nThe abundance table starts with protein_id; remaining columns are exact sample IDs. Identifiers must be unique. Use NA for absent measurements and numeric values for observed intensities.\nMetadata starts with sample_id and group. Add a unique biological_replicate identifier per independent sample. If subjects repeat or batch effects exist, preserve that information and seek an appropriate model rather than stripping it out.\nOptional annotation has one row per protein, matching all abundance IDs exactly, with protein_id and gene_symbol. Preserve full group accessions; do not collapse ambiguous groups to genes merely to simplify plotting.\nCopy the metadata template:\npython -c \"from shutil import copyfile; copyfile('templates/study-metadata.json','data/my-study/study-metadata.json')\"\nEdit every REPLACE_ME field, including the groups, scale, normalization, replicate type and source. Set input_scale to linear or log2. Set normalization to none or median with a study-specific rationale. Do not log an already logged table. Set zero_is_missing explicitly; this is a scientific input decision, not an automatic cleanup option.\nCheck upstream contaminant, reverse/decoy and site-only flags before creating the input. The workflow cannot recover flags discarded during export.\n\nAI-assisted input inspection\nAfter tracing one protein and sample yourself, provide a small excerpt from data/my-study/protein-abundance.tsv, sample-metadata.tsv, study-metadata.json and any source notes. Remove private sample identifiers or restricted study details first. Ask: “For your documented experimental unit, groups and measured abundance scale, identify measurement scale, protein-group ID, contrast and replicate unit, missing-value and zero policies, and prior normalization only where documented. What cannot be established about biological independence or upstream protein identification? Name the source behind each answer; do not turn a group ID into a unique gene.” Check against the original records.",
+    "crumbs": [
+      "Your own study",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Meet the inputs</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/03-check-the-inputs.html",
+    "href": "examples/my-study/03-check-the-inputs.html",
+    "title": "Check the inputs",
+    "section": "",
+    "text": "python scripts/python/check_inputs.py data/my-study results/my-study/checks\nInspect input-checks.json and the input tables. A successful check confirms the declared format and basic design constraints; it does not verify sample independence, diagnosis, treatment allocation or upstream identification accuracy.\nCheck the smallest group size against min_per_group. The threshold applies separately to each group. Proteins with complete absence in one group are not tested by this method. Decide before seeing results whether a specialized dropout or detection model is required.\nIf an error reports an unsupported design, choose a model that represents your actual experiment. Do not rename repeated subjects or delete batch information to make the check pass.\nDeliverable: a written proceed/stop decision and saved input checks.",
+    "crumbs": [
+      "Your own study",
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>Check the inputs</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/04-run-the-analysis.html",
+    "href": "examples/my-study/04-run-the-analysis.html",
+    "title": "Run the analysis",
+    "section": "",
+    "text": "python scripts/python/run_workflow.py data/my-study results/my-study\nRead tables/analysis-summary.json and tables/differential-abundance.tsv before interpreting a figure. The status column distinguishes valid tests from insufficient observations or invalid variance. Missing adjusted p-values are not evidence of no effect.\nThe primary normalization comes from your study metadata. The workflow also repeats the analysis with the other supported normalization and saves the sensitivity comparison. Predeclare the primary method using the measurement process and design; do not choose it from the discovery count.\nThis is a simple observed-value Welch workflow. It does not fit batch covariates, borrow variance information across proteins, model dropout, distinguish peptide-level errors or perform causal inference. With few replicates, a specialized proteomics method may be preferable; see the appendix.\nDeliverable: preserved input provenance, recorded parameters, saved tables and reviewed figures.\n\nAI-assisted method check\nAfter the completed run, supply results/my-study/tables/parameters.json, analysis-summary.json, run-record.json, coverage counts and the normalization-sensitivity table. Ask: “For your documented experimental unit, groups and measured abundance scale, identify the declared scale, primary versus alternative normalization, minimum observed samples per group, Welch test, BH testing family and separate effect-size display rule. Which proteins are untested and why? Distinguish complete-case PCA from the observed-value tests. Name versions and settings only when recorded.” Confirm against scripts/python/run_workflow.py and saved tables.",
+    "crumbs": [
+      "Your own study",
+      "<span class='chapter-number'>23</span>  <span class='chapter-title'>Run the analysis</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/05-verify-and-explain.html",
+    "href": "examples/my-study/05-verify-and-explain.html",
+    "title": "Verify and explain",
+    "section": "",
+    "text": "Choose a stable protein ID with status equal to tested. Replace YOUR_PROTEIN_ID below:\npython scripts/python/verify_protein.py data/my-study results/my-study YOUR_PROTEIN_ID\nRecord the output. Independently review its raw observed values, normalized values, group counts, log2 effect, standard error, interval, p-value and BH-adjusted p-value.\nWrite a paragraph that answers the question while stating the observed effect and uncertainty. Explain what changed under the alternative normalization. Include an unresolved limitation that could affect the conclusion.\n\nAI prompt: Check this explanation against the supplied tables and metadata. Point out unsupported mechanisms, confusion between enrichment and abundance, misuse of missing values, or omitted sample dependence. Do not add new findings.\n\nDeliverable: one checked protein and a defensible explanation rather than an unreviewed significance list.\n\nAI-assisted evidence review\nFirst run the independent verifier and draft your own result sentence. Provide the exact protein row from results/my-study/tables/differential-abundance.tsv, relevant observed and normalized values, sample metadata, normalization-sensitivity.tsv, run-record.json and verifier output. Remove private sample identifiers or restricted study details first. Ask: “For your documented experimental unit, groups and measured abundance scale, separate measured observations, estimated log2 difference, Welch uncertainty and BH-adjusted evidence from biological interpretation. Identify the supporting file and contrast for every number. What independent calculation could be repeated, and what does a PASS not validate? Flag unjustified interaction, whole-cell abundance, biomarker or independence claims.” Recheck each suggestion in the source and results.",
+    "crumbs": [
+      "Your own study",
+      "<span class='chapter-number'>24</span>  <span class='chapter-title'>Verify and explain</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/06-export-the-report.html",
+    "href": "examples/my-study/06-export-the-report.html",
+    "title": "Write the report",
+    "section": "",
+    "text": "python scripts/python/create_report.py results/my-study reports/my-study-report.html\nReview the generated draft and use templates/proteomics-report.qmd for an editable narrative. Confirm that no private sample identifiers or clinical details are exposed before sharing externally.\nKeep the experimental unit, contrast direction, upstream processing, missingness strategy, normalization, testing family and limitations explicit. Embed the independent verification output and report the sensitivity comparison even when it weakens the preferred conclusion.\n\n\n\n\n\n\nAI-assisted report review\n\n\n\nWrite your own draft first. Share a brief excerpt and only the relevant permitted evidence. Remove private sample identifiers or restricted study details first.\nStrengthen the technical depth of this proteomics report section without expanding its scope. Before rewriting it:\n1. Identify what an experienced proteomics analyst would check or explain that is missing.\n2. Name the protein-abundance input, sample and study metadata, provenance, saved outputs and methods documentation needed for each claim.\n3. Name the methods and software actually used, including scale, missingness, coverage, primary/alternative normalization, Welch test, BH family, contrast, versions and parameters where recorded.\n4. Suggest independent checks for the effect, uncertainty and adjustment, and state what those checks cannot validate.\n\nRevise only claims supported by the supplied materials. Separate observed measurements, fitted results and biological interpretation. State limitations and flag missing evidence instead of inventing values or adding analyses. Do not infer direct binding or independent biological replicates from these tables alone.\n\nSection to revise: [paste your draft excerpt]\nStudy question and data: [paste contrast, experimental unit and abundance scale]\nAvailable evidence: [paste de-identified rows, run record, verifier and source notes]\nFor this example, check data/my-study/, results/my-study/tables/ and the verifier output yourself. Record the AI assistance, changes you accepted and checks you performed in your editable report.\n\n\nLearner reports and private study inputs are ignored by Git. Reusable templates and public examples belong in the guide repository.",
+    "crumbs": [
+      "Your own study",
+      "<span class='chapter-number'>25</span>  <span class='chapter-title'>Write the report</span>"
+    ]
+  },
+  {
+    "objectID": "99-appendix.html",
+    "href": "99-appendix.html",
+    "title": "Appendix A — Methods, limitations and next steps",
+    "section": "",
+    "text": "Peptides, protein groups and identification FDR\nMass spectrometry measures peptide evidence that is assembled into protein groups. Shared peptides can leave protein or isoform identity ambiguous. Identification FDR controls a different error family from downstream differential-abundance testing; a 1% identification threshold does not make every reported group correct. Preserve the upstream pipeline, database version, search parameters and filtering decisions.\nLFQ intensities are relative measurements. They are not calibrated molecule counts and should not be compared across different proteins as absolute abundance. MaxLFQ describes a relative quantification strategy (Cox et al. 2014). The published example starts with exported LFQ values rather than raw spectra.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Methods, limitations and next steps</span>"
+    ]
+  },
+  {
+    "objectID": "99-appendix.html#why-use-a-transparent-welch-workflow",
+    "href": "99-appendix.html#why-use-a-transparent-welch-workflow",
+    "title": "Appendix A — Methods, limitations and next steps",
+    "section": "Why use a transparent Welch workflow?",
+    "text": "Why use a transparent Welch workflow?\nThe teaching model permits unequal group variances and exposes its calculations. For observed log2 values A and B:\n\\[\\widehat{\\Delta}=\\overline{A}-\\overline{B},\\qquad SE=\\sqrt{s_A^2/n_A+s_B^2/n_B}.\\]\nWelch–Satterthwaite degrees of freedom determine the two-sided p-value and nominal 95% t interval. Independent observations and a reasonable sampling distribution remain assumptions; small groups are sensitive to outliers and unstable variance estimates.\nEstablished alternatives include limma empirical-Bayes models, DEP workflows and specialized approaches to peptide-level quantification or missingness (Ritchie et al. 2015; Dijkstra, Smits, and Huber 2026). This guide does not reimplement those methods or claim the same discoveries. Use a model chosen for the measurement process and design, especially when there are few biological replicates, covariates or dependence.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Methods, limitations and next steps</span>"
+    ]
+  },
+  {
+    "objectID": "99-appendix.html#missingness-and-filtering",
+    "href": "99-appendix.html#missingness-and-filtering",
+    "title": "Appendix A — Methods, limitations and next steps",
+    "section": "Missingness and filtering",
+    "text": "Missingness and filtering\nThe workflow never substitutes zero or a random low value for an absent measurement. Primary testing requires the configured minimum observed values in both groups. This excludes many strongly condition-specific or weak proteins and can miss genuine interactors. Saved statuses keep those exclusions visible.\nMissingness can depend on unobserved abundance and condition; available-case means may then be biased. Avoiding imputation alone does not fix nonrandom missingness. Consider a suitable missingness-aware model when the scientific question depends on dropout or complete absence.\nPCA, correlations and variable-protein heatmaps use complete variable proteins, a selected view favoring consistently detected groups. PCA centers each protein but does not scale it to unit variance. Its explained variance refers only to that subset.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Methods, limitations and next steps</span>"
+    ]
+  },
+  {
+    "objectID": "99-appendix.html#normalization-and-sensitivity",
+    "href": "99-appendix.html#normalization-and-sensitivity",
+    "title": "Appendix A — Methods, limitations and next steps",
+    "section": "Normalization and sensitivity",
+    "text": "Normalization and sensitivity\nFor median alignment, sample medians are computed among coverage-eligible proteins. Subtract each median minus the median of medians. This preserves a shared reference level on the log2 scale and assumes a reasonably stable bulk distribution. Global biological shifts can violate that assumption.\nThe synthetic primary analysis uses median alignment. The affinity-enrichment primary analysis uses source LFQ values without additional centering. The alternative swaps these choices while retaining the coverage rule. This is a limited sensitivity check; it does not exhaust choices in filtering, identification, missingness or modeling.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Methods, limitations and next steps</span>"
+    ]
+  },
+  {
+    "objectID": "99-appendix.html#multiple-testing-and-effect-sizes",
+    "href": "99-appendix.html#multiple-testing-and-effect-sizes",
+    "title": "Appendix A — Methods, limitations and next steps",
+    "section": "Multiple testing and effect sizes",
+    "text": "Multiple testing and effect sizes\nBenjamini–Hochberg adjustment uses all finite tested p-values in the declared comparison (Benjamini and Hochberg 1995). The column q_value stores BH-adjusted p-values, not a separate Storey q-value estimate. FDR control relies on valid p-values and appropriate dependence conditions; model violations can invalidate it.\nThe additional |log2 difference| ≥ 1 highlight is a filter on estimated effect size. It is not a statistical test that the true effect exceeds that threshold, and the joint highlight set does not automatically inherit a 5% false-discovery guarantee. Nominal intervals on top-selected proteins are neither simultaneous nor selection-adjusted.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Methods, limitations and next steps</span>"
+    ]
+  },
+  {
+    "objectID": "99-appendix.html#the-published-examples-limits",
+    "href": "99-appendix.html#the-published-examples-limits",
+    "title": "Appendix A — Methods, limitations and next steps",
+    "section": "The published example’s limits",
+    "text": "The published example’s limits\nUbiLength contains experimental replicate labels but no donor/culture hierarchy, verified pairing or batch design in the exported table. We do not infer biological independence from matching replicate numbers. The displayed Welch results illustrate repeatability conditional on an independent-measurement assumption, not confirmed population-level biological precision.\nThe experiment concerns affinity enrichment. An observed association may reflect direct or indirect complex membership, enrichment efficiency or nonspecific recovery. It cannot establish whole-cell differential expression, direct binding or causality (Zhang et al. 2017).",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Methods, limitations and next steps</span>"
+    ]
+  },
+  {
+    "objectID": "99-appendix.html#when-to-extend-the-analysis",
+    "href": "99-appendix.html#when-to-extend-the-analysis",
+    "title": "Appendix A — Methods, limitations and next steps",
+    "section": "When to extend the analysis",
+    "text": "When to extend the analysis\n\n\n\n\n\n\n\nQuestion or design\nRequired extension\n\n\n\n\nPaired subjects, time series or repeated measurements\nA paired or repeated-measures model with the true experimental unit\n\n\nBatch, sex, age or other covariates\nA reviewed design matrix; check estimability and confounding\n\n\nTMT multiplexes\nChannel/plex structure, reference handling and ratio-compression considerations\n\n\nPhosphoproteomics\nSite localization, site identity and adjustment for protein abundance where appropriate\n\n\nPathway analysis\nVersioned gene sets, defensible protein-to-gene mapping and a measured/tested eligible background\n\n\nBiomarker development\nSeparate training/validation, appropriate performance evaluation and external replication\n\n\n\nPathway analysis is not run automatically here. Synthetic proteins lack genuine gene mappings; ambiguous real protein groups and a small exploratory highlight set do not justify an automatic mechanism claim. Never use all genome genes as the background without considering what the assay could measure.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Methods, limitations and next steps</span>"
+    ]
+  },
+  {
+    "objectID": "99-appendix.html#references",
+    "href": "99-appendix.html#references",
+    "title": "Appendix A — Methods, limitations and next steps",
+    "section": "References",
+    "text": "References\n\n\nBenjamini, Yoav, and Yosef Hochberg. 1995. “Controlling the False\nDiscovery Rate: A Practical and Powerful Approach to Multiple\nTesting.” Journal of the Royal Statistical Society: Series\nB 57 (1): 289–300. https://doi.org/10.1111/j.2517-6161.1995.tb02031.x.\n\n\nCox, Jürgen, Marco Y. Hein, Christian A. Luber, Igor Paron, Nagarjuna\nNagaraj, and Matthias Mann. 2014. “Accurate Proteome-Wide\nLabel-Free Quantification by Delayed Normalization and Maximal Peptide\nRatio Extraction, Termed MaxLFQ.” Molecular and Cellular\nProteomics 13: 2513–26. https://doi.org/10.1074/mcp.M113.031591.\n\n\nDijkstra, Jelmer, Arne Smits, and Wolfgang Huber. 2026. DEP:\nDifferential Enrichment Analysis of Proteomics Data. https://doi.org/10.18129/B9.bioc.DEP.\n\n\nRitchie, Matthew E., Belinda Phipson, Di Wu, Yifang Hu, Charity W. Law,\nWei Shi, and Gordon K. Smyth. 2015. “Limma Powers Differential\nExpression Analyses for RNA-Sequencing and Microarray Studies.”\nNucleic Acids Research 43 (7): e47. https://doi.org/10.1093/nar/gkv007.\n\n\nZhang, Xiaofei, Arne H. Smits, Gabrielle B. A. van Tilburg, Pascal W. T.\nC. Jansen, Matthew M. Makowski, Huib Ovaa, and Michiel Vermeulen. 2017.\n“An Interaction Landscape of Ubiquitin Signaling.”\nMolecular Cell 65 (5): 941–955.e8. https://doi.org/10.1016/j.molcel.2017.01.004.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Methods, limitations and next steps</span>"
+    ]
+  }
+]
